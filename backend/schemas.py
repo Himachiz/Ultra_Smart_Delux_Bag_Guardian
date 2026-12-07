@@ -70,3 +70,13 @@ class VerificationResult(BaseModel):
     play_sound_url: str | None = None
     timestamp: str
 
+
+class GatewayAlertRequest(BaseModel):
+    device: str = Field(default="gateway01", description="Gateway device identifier")
+    type: str = Field(description="Condition type: gps | ultrasonic | light | gyro | test")
+    value: float = Field(default=0.0, description="Measured sensor reading that triggered the condition")
+    limit: float = Field(default=0.0, description="Configured alert threshold")
+    lat: float | None = Field(default=None, description="Optional GPS latitude when type=='gps'")
+    lon: float | None = Field(default=None, description="Optional GPS longitude when type=='gps'")
+
+

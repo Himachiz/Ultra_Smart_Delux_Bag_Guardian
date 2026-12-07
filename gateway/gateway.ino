@@ -36,9 +36,10 @@
     {"cmd":"alert","action":"off","value":"light"}  alert off light   (gps|ultrasonic|light|gyro|all)
     {"cmd":"alert","action":"on","value":"all"}     alert on all
     {"cmd":"alert","action":"reset"}                alert reset        (re-lock GPS home here)
+    {"cmd":"discord","action":"test"}               discord test       (send test notification to Discord)
     {"cmd":"status"}                            status
 
-  ALERT CONDITIONS (any one hit => play sound + vibrate motor, repeats every 5 s):
+  ALERT CONDITIONS (any one hit => play sound + vibrate motor + notify Discord):
     1. GPS         moved more than 5 m from the first GPS fix after boot
     2. Ultrasonic  distance above 19 cm
     3. Light       above 22 %
@@ -46,7 +47,7 @@
 
   Serial Monitor shortcuts:
     h = help   t = test speaker tone   r = record start/stop   v = vibration on/off
-    g = re-lock GPS home here          l = list files          s = print/publish status now
+    g = re-lock GPS home here          d = test Discord alert  l = list files   s = status now
 */
 
 #include <WiFi.h>
@@ -69,6 +70,11 @@
 #endif
 #ifndef BACKEND_ROOT_CA
 #define BACKEND_ROOT_CA SMARTBAG_CA_BUNDLE
+#endif
+// Optional direct Discord incoming webhook in config.h (#define DISCORD_WEBHOOK_URL "https://discord.com/api/webhooks/...").
+// If left empty, alerts are forwarded via Backend POST /alert (which uses DISCORD_WEBHOOK_URL in backend/.env).
+#ifndef DISCORD_WEBHOOK_URL
+#define DISCORD_WEBHOOK_URL ""
 #endif
 // Keep the supplied broker and port; optional verified TLS is explicit, never automatic.
 #ifndef SMARTBAG_MQTT_TLS
@@ -94,6 +100,7 @@ const float ULTRA_MAX_CM = 19.0f;         // 2. Ultrasonic: alert when distance 
 const float LIGHT_MAX_PERCENT = 22.0f;    // 3. Light: alert when brightness is above this
 const float GYRO_MAX_DPS = 200.0f;        // 4. Gyro: alert when sqrt(x^2+y^2+z^2) peak is above this (sensor max ~433)
 const uint32_t ALERT_REPEAT_MS = 5000;    // While a condition stays true, sound + vibration repeat this often
+const uint32_t DISCORD_COOLDOWN_MS = 10000; // Min gap between Discord notifications for the same condition type
 
 // ===================== PINS =====================
 const int LINK_RX_PIN = 19;               // <- Other ESP32 TX connected to GPIO19
@@ -239,9 +246,20 @@ bool alertEnabled[ALERT_COUNT] = {true, true, true, true};
 bool alertActive[ALERT_COUNT] = {};
 uint8_t alertHits[ALERT_COUNT] = {};
 uint32_t alertLastMs[ALERT_COUNT] = {};
+uint32_t discordLastMs[ALERT_COUNT] = {};
 bool homeLocked = false;
 double homeLat = 0.0, homeLon = 0.0;
 float geofenceDistM = 0.0f;
+
+struct AlertNotifyMsg {
+  int kind;       // 0..3 = ALERT_GPS..ALERT_GYRO, -1 = manual test
+  float value;
+  float limit;
+  double lat;
+  double lon;
+  uint8_t retries;
+};
+QueueHandle_t alertNotifyQueue = nullptr;
 char serialLine[96];
 size_t serialLen = 0;
 uint32_t serialLastByteMs = 0;
@@ -292,6 +310,12 @@ bool netpieConfigured() { return isSet(mqtt_Client) && isSet(mqtt_username); }
 bool backendConfigured() {
   return strncmp(backend_url, "https://", 8) == 0 &&
          isSet(backend_pass);
+}
+bool discordDirectConfigured() {
+  return strncmp(DISCORD_WEBHOOK_URL, "https://", 8) == 0;
+}
+bool discordAlertConfigured() {
+  return discordDirectConfigured() || backendConfigured();
 }
 
 bool endsWithNoCase(const char *s, const char *suffix) {
@@ -451,16 +475,31 @@ void playAlertSound() {
   xQueueOverwrite(playQueue, name);
 }
 
-void fireAlert(int k, float value) {
+void queueDiscordAlert(int k, float value, float limit, double lat = 0.0, double lon = 0.0) {
+  if (!alertNotifyQueue) return;
+  AlertNotifyMsg msg = {k, value, limit, lat, lon, 0};
+  if (xQueueSend(alertNotifyQueue, &msg, 0) != pdTRUE) {
+    AlertNotifyMsg oldest;
+    xQueueReceive(alertNotifyQueue, &oldest, 0);
+    xQueueSend(alertNotifyQueue, &msg, 0);
+  }
+}
+
+void fireAlert(int k, float value, bool notifyDiscord) {
   setVibrationMotor(true);   // loop() switches it off again after 2 s
   playAlertSound();
-  Serial.printf("ALERT [%s] value=%.2f limit=%.1f\n", ALERT_NAMES[k], value, alertLimit(k));
-  if (k == ALERT_GPS)
+  float lim = alertLimit(k);
+  Serial.printf("ALERT [%s] value=%.2f limit=%.1f (discord=%d)\n",
+                ALERT_NAMES[k], value, lim, (int)notifyDiscord);
+  if (k == ALERT_GPS) {
     postEvent("{\"event\":\"alert\",\"type\":\"gps\",\"value\":%.2f,\"limit\":%.1f,\"lat\":%.6f,\"lon\":%.6f}",
-              value, alertLimit(k), lastBatch.lat, lastBatch.lon);
-  else
+              value, lim, lastBatch.lat, lastBatch.lon);
+    if (notifyDiscord) queueDiscordAlert(k, value, lim, lastBatch.lat, lastBatch.lon);
+  } else {
     postEvent("{\"event\":\"alert\",\"type\":\"%s\",\"value\":%.2f,\"limit\":%.1f}",
-              ALERT_NAMES[k], value, alertLimit(k));
+              ALERT_NAMES[k], value, lim);
+    if (notifyDiscord) queueDiscordAlert(k, value, lim);
+  }
 }
 
 void clearAlert(int k, float value) {
@@ -484,10 +523,14 @@ void evaluateAlert(int k, bool violated, float value) {
   if (alertHits[k] < 255) alertHits[k]++;
   if (alertHits[k] < ALERT_CONFIRM[k]) return;
   uint32_t now = millis();
-  if (!alertActive[k] || now - alertLastMs[k] >= ALERT_REPEAT_MS) {
+  bool newlyAppeared = !alertActive[k];
+  if (newlyAppeared || now - alertLastMs[k] >= ALERT_REPEAT_MS) {
     alertActive[k] = true;
     alertLastMs[k] = now;
-    fireAlert(k, value);
+    bool notifyDiscord = newlyAppeared &&
+                         (discordLastMs[k] == 0 || now - discordLastMs[k] >= DISCORD_COOLDOWN_MS);
+    if (notifyDiscord) discordLastMs[k] = now ? now : 1;
+    fireAlert(k, value, notifyDiscord);
     shadowDirty = true;
   }
 }
@@ -770,6 +813,7 @@ void recorderTask(void *) {
     bool headerOk = file.seek(0) && file.write(header, 44)==44;
     file.close();
     file = File();
+    LittleFS.remove(finalPath);
     if (writeFailed || !headerOk || !LittleFS.rename(partPath, finalPath)) {
       setText(currentRecording, sizeof(currentRecording), "");
       reportError("recording_finalize_failed");
@@ -879,8 +923,24 @@ void stopSpeakerAndWait() {
 // =====================================================================
 // FastAPI Backend Transfer (POST /audio with x-api-key + play WAV reply)
 // =====================================================================
-// Paces LittleFS reads in 1 KB chunks so ESP32's TCP send buffer doesn't
+// Paces LittleFS reads in 512 B chunks so ESP32's TCP send buffer doesn't
 // overflow and trigger HTTPClient's 1 ms short-write abort over internet TLS.
+class PacedFileStream : public Stream {
+  File &_f;
+public:
+  explicit PacedFileStream(File &f) : _f(f) {}
+  int available() override { return _f.available(); }
+  int read() override { return _f.read(); }
+  int peek() override { return _f.peek(); }
+  size_t write(uint8_t) override { return 0; }
+  size_t readBytes(char *buffer, size_t length) override {
+    size_t chunk = min(length, (size_t)512);
+    size_t got = _f.read((uint8_t *)buffer, chunk);
+    vTaskDelay(pdMS_TO_TICKS(8));
+    return got;
+  }
+};
+
 // Returns true if the recording was handled (success or permanent rejection),
 // false only on transient network/5xx errors that should be retried later.
 bool sendRecordingToBackend(const char *name) {
@@ -928,7 +988,8 @@ bool sendRecordingToBackend(const char *name) {
   Serial.printf("Sending %s (%u bytes, freeHeap=%u) to %s...\n",
                 name, (unsigned)recSize, (unsigned)ESP.getFreeHeap(), backend_url);
 
-  int code = http.sendRequest("POST", &recFile, recSize);
+  PacedFileStream pacedStream(recFile);
+  int code = http.sendRequest("POST", &pacedStream, recSize);
   recFile.close();   // Free file handle before possibly saving returned WAV
   Serial.printf("[HTTP TEST] code=%d heap=%u largest=%u\n",code,(unsigned)ESP.getFreeHeap(),(unsigned)ESP.getMaxAllocHeap());
 
@@ -1107,13 +1168,102 @@ int findPendingRecording(char *first, size_t size) {
   return count;
 }
 
+void buildBackendAlertUrl(char *out, size_t size) {
+  strlcpy(out, backend_url, size);
+  size_t len = strlen(out);
+  while (len > 0 && out[len - 1] == '/') out[--len] = '\0';
+  if (len >= 6 && strcasecmp(out + len - 6, "/audio") == 0) {
+    out[len - 6] = '\0';
+  }
+  strlcat(out, "/alert", size);
+}
+
+bool sendDiscordAlertNotification(const AlertNotifyMsg &msg) {
+  if (!discordAlertConfigured() || WiFi.status() != WL_CONNECTED || time(nullptr) < 1700000000) {
+    return false;
+  }
+
+  const char *kindName = (msg.kind >= 0 && msg.kind < ALERT_COUNT) ? ALERT_NAMES[msg.kind] : "test";
+  char url[192];
+  char body[384];
+  bool directDiscord = discordDirectConfigured();
+
+  if (directDiscord) {
+    strlcpy(url, DISCORD_WEBHOOK_URL, sizeof(url));
+    if (msg.kind == ALERT_GPS) {
+      snprintf(body, sizeof(body),
+               "{\"content\":\"BAGGUARD Alert [%s] - GPS Geofence: moved %.2f m from home (limit %.1f m) at (%.6f, %.6f).\"}",
+               DEVICE_NAME, msg.value, msg.limit, msg.lat, msg.lon);
+    } else if (msg.kind == ALERT_ULTRA) {
+      snprintf(body, sizeof(body),
+               "{\"content\":\"BAGGUARD Alert [%s] - Ultrasonic: distance %.2f cm exceeded limit %.1f cm.\"}",
+               DEVICE_NAME, msg.value, msg.limit);
+    } else if (msg.kind == ALERT_LIGHT) {
+      snprintf(body, sizeof(body),
+               "{\"content\":\"BAGGUARD Alert [%s] - Light Sensor: brightness %.1f%% exceeded limit %.1f%%.\"}",
+               DEVICE_NAME, msg.value, msg.limit);
+    } else if (msg.kind == ALERT_GYRO) {
+      snprintf(body, sizeof(body),
+               "{\"content\":\"BAGGUARD Alert [%s] - Gyro / Motion: rotation %.1f deg/s exceeded limit %.1f deg/s.\"}",
+               DEVICE_NAME, msg.value, msg.limit);
+    } else {
+      snprintf(body, sizeof(body),
+               "{\"content\":\"BAGGUARD [%s]: Discord alert notification test succeeded.\"}",
+               DEVICE_NAME);
+    }
+  } else {
+    buildBackendAlertUrl(url, sizeof(url));
+    if (msg.kind == ALERT_GPS) {
+      snprintf(body, sizeof(body),
+               "{\"device\":\"%s\",\"type\":\"%s\",\"value\":%.2f,\"limit\":%.1f,\"lat\":%.6f,\"lon\":%.6f}",
+               DEVICE_NAME, kindName, msg.value, msg.limit, msg.lat, msg.lon);
+    } else {
+      snprintf(body, sizeof(body),
+               "{\"device\":\"%s\",\"type\":\"%s\",\"value\":%.2f,\"limit\":%.1f}",
+               DEVICE_NAME, kindName, msg.value, msg.limit);
+    }
+  }
+
+  WiFiClientSecure tlsClient;
+  tlsClient.setCACert(BACKEND_ROOT_CA);
+  tlsClient.setHandshakeTimeout(10);
+
+  HTTPClient http;
+  http.setConnectTimeout(12000);
+  http.setTimeout(15000);
+  if (!http.begin(tlsClient, url)) {
+    Serial.println("[DISCORD] http.begin failed");
+    return false;
+  }
+
+  http.addHeader("Content-Type", "application/json");
+  if (!directDiscord) http.addHeader("x-api-key", backend_pass);
+
+  int code = http.POST((uint8_t *)body, strlen(body));
+  http.end();
+
+  if (code >= 200 && code < 300) {
+    Serial.printf("[DISCORD] Notification sent (%s via %s, HTTP %d)\n",
+                  kindName, directDiscord ? "webhook" : "backend", code);
+    postEvent("{\"event\":\"discord_notify\",\"type\":\"%s\",\"ok\":true,\"http\":%d}", kindName, code);
+    return true;
+  }
+
+  char tlsErr[96] = "";
+  if (code <= 0) tlsClient.lastError(tlsErr, sizeof(tlsErr));
+  Serial.printf("[DISCORD] Notification failed (%s, HTTP %d, tls='%s')\n", kindName, code, tlsErr);
+  postEvent("{\"event\":\"discord_notify\",\"type\":\"%s\",\"ok\":false,\"http\":%d}", kindName, code);
+  // Treat 4xx (e.g. missing endpoint or bad webhook) as non-retryable so queue doesn't stall
+  return (code >= 400 && code < 500);
+}
+
 void transferTask(void *) {
-  uint32_t lastScanMs = 0, nextTryMs = 0;
+  uint32_t lastScanMs = 0, nextTryMs = 0, nextAlertTryMs = 0;
   int failures = 0;
   bool warned = false;
   for (;;) {
     vTaskDelay(pdMS_TO_TICKS(200));
-    if (!backendConfigured()) {
+    if (!backendConfigured() && !discordDirectConfigured()) {
       if (!warned) {
         Serial.println("Backend URL/password not configured in config.h.");
         warned = true;
@@ -1123,6 +1273,24 @@ void transferTask(void *) {
     if (WiFi.status() != WL_CONNECTED || time(nullptr) < 1700000000) continue;
 
     uint32_t now = millis();
+
+    // 1. Send any queued Discord condition alert immediately
+    if (alertNotifyQueue && uxQueueMessagesWaiting(alertNotifyQueue) > 0 &&
+        (int32_t)(now - nextAlertTryMs) >= 0) {
+      AlertNotifyMsg alertMsg;
+      if (xQueueReceive(alertNotifyQueue, &alertMsg, 0) == pdTRUE) {
+        audioTransferBusy = true;
+        bool sent = sendDiscordAlertNotification(alertMsg);
+        audioTransferBusy = false;
+        if (!sent && alertMsg.retries < 2) {
+          alertMsg.retries++;
+          nextAlertTryMs = millis() + 3000;
+          xQueueSendToFront(alertNotifyQueue, &alertMsg, 0);
+        }
+      }
+    }
+
+    if (!backendConfigured()) continue;
     if (!uploadKick && now - lastScanMs < 15000) continue;
     uploadKick = false;
     lastScanMs = now;
@@ -1272,6 +1440,10 @@ void handleCommand(const char *text) {
       rejectCommand("unknown_action");
     }
 
+  } else if (strcasecmp(cmd, "discord") == 0) {
+    queueDiscordAlert(-1, 0.0f, 0.0f);
+    postEvent("{\"event\":\"discord_test_queued\"}");
+
   } else if (strcasecmp(cmd, "status") == 0) {
     postEvent("{\"event\":\"status\",\"record\":%d,\"playing\":%d,\"vibration\":%d,\"pending_uploads\":%d}",
               (int)recState, (int)speakerPlaying, (int)vibrationMotorOn, (int)pendingUploads);
@@ -1343,9 +1515,9 @@ void printHelp() {
   Serial.println(
     "Serial commands:\n"
     "  h = help      t = test speaker tone   r = record start/stop   v = vibration on/off\n"
-    "  g = re-lock GPS home here             l = list files          s = print/publish status\n"
+    "  g = re-lock GPS home here             d = test Discord alert  l = list files   s = status\n"
     "  sim on | sim off | nodes = explicit simulated node test\n"
-    "  alert off light | alert on all | alert reset  (gps|ultrasonic|light|gyro|all)\n"
+    "  alert off light | alert on all | alert reset | discord test\n"
     "  or type: record start | record stop | vibration on | vibration off | sound play verified.wav | volume 60");
 }
 
@@ -1368,6 +1540,7 @@ void handleSerialLine(char *line) {
       case 'r': handleCommand(recState == REC_IDLE ? "record start" : "record stop"); return;
       case 'v': setVibrationMotor(!vibrationMotorOn); return;
       case 'g': resetGpsHome(); return;
+      case 'd': queueDiscordAlert(-1, 0.0f, 0.0f); return;
       case 'l': printFiles(); return;
       case 's': shadowDirty = true; lastShadowMs = 0; return;
     }
@@ -1551,8 +1724,11 @@ void publishShadow() {
           homeLocked ? "true" : "false", homeLat, homeLon, geofenceDistM,
           alertActive[ALERT_GPS] ? "true" : "false", alertActive[ALERT_ULTRA] ? "true" : "false",
           alertActive[ALERT_LIGHT] ? "true" : "false", alertActive[ALERT_GYRO] ? "true" : "false");
+  bool allAlertsOn = alertEnabled[ALERT_GPS] && alertEnabled[ALERT_ULTRA] &&
+                     alertEnabled[ALERT_LIGHT] && alertEnabled[ALERT_GYRO];
   appendf(p, sizeof(p), n,
-          "\"alert_enabled_gps\":%s,\"alert_enabled_ultrasonic\":%s,\"alert_enabled_light\":%s,\"alert_enabled_gyro\":%s,",
+          "\"alerts_all_enabled\":%s,\"alert_enabled_gps\":%s,\"alert_enabled_ultrasonic\":%s,\"alert_enabled_light\":%s,\"alert_enabled_gyro\":%s,",
+          allAlertsOn ? "true" : "false",
           alertEnabled[ALERT_GPS] ? "true" : "false", alertEnabled[ALERT_ULTRA] ? "true" : "false",
           alertEnabled[ALERT_LIGHT] ? "true" : "false", alertEnabled[ALERT_GYRO] ? "true" : "false");
   appendf(p, sizeof(p), n,
@@ -1672,6 +1848,7 @@ void setup() {
 
   eventQueue = xQueueCreate(16, sizeof(EventMsg));
   playQueue = xQueueCreate(1, NAME_LEN);
+  alertNotifyQueue = xQueueCreate(8, sizeof(AlertNotifyMsg));
   recStream = xStreamBufferCreate(8 * 1024, 1);
 
   snprintf(topicCmd, sizeof(topicCmd), "@msg/bag/%s/cmd", DEVICE_NAME);

@@ -34,7 +34,7 @@ from audio_utils import InvalidAudioError, load_wav_bytes_to_16k_mono
 
 from config import ALLOWED_ORIGINS, API_KEY, DISCORD_WEBHOOK_URL, ENABLE_DOCS
 from ml_models import check_word_match, cosine_similarity, ml_pipeline
-from schemas import StateUpdateRequest
+from schemas import GatewayAlertRequest, StateUpdateRequest
 from store import store
 
 LOCAL_TZ = timezone(timedelta(hours=7))  # Thailand ICT (UTC+7)
@@ -141,12 +141,12 @@ def _snapshot() -> dict[str, Any]:
     }
 
 
-async def _send_discord_unauthorized_alert() -> None:
-    """Send a generic optional Discord alert without exposing verification details."""
+async def _send_discord_message(content: str) -> bool:
+    """Send an alert message to Discord via DISCORD_WEBHOOK_URL if configured."""
     if not DISCORD_WEBHOOK_URL:
-        return
+        return False
 
-    payload = {"content": "BAGGUARD alert: unauthorized access detected."}
+    payload = {"content": content}
 
     def _post() -> None:
         body = json.dumps(payload).encode("utf-8")
@@ -161,8 +161,51 @@ async def _send_discord_unauthorized_alert() -> None:
 
     try:
         await asyncio.to_thread(_post)
+        return True
     except Exception:
-        logger.exception("Failed to send unauthorized alert to Discord")
+        logger.exception("Failed to send alert to Discord")
+        return False
+
+
+async def _send_discord_unauthorized_alert() -> None:
+    """Send a generic optional Discord alert without exposing verification details."""
+    await _send_discord_message("BAGGUARD alert: unauthorized access detected.")
+
+
+def _format_gateway_discord_alert(payload: GatewayAlertRequest) -> str:
+    kind = (payload.type or "unknown").strip().lower()
+    dev = (payload.device or "gateway01").strip()
+    if kind == "gps":
+        coords = (
+            f" at ({payload.lat:.6f}, {payload.lon:.6f})"
+            if payload.lat is not None and payload.lon is not None
+            else ""
+        )
+        return (
+            f"🚨 **BAGGUARD Alert [{dev}] — GPS Geofence**: "
+            f"Moved **{payload.value:.2f} m** from home (limit `{payload.limit:.1f} m`){coords}."
+        )
+    if kind in ("ultrasonic", "ultra", "distance"):
+        return (
+            f"🚨 **BAGGUARD Alert [{dev}] — Ultrasonic**: "
+            f"Distance **{payload.value:.2f} cm** exceeded limit `{payload.limit:.1f} cm`."
+        )
+    if kind == "light":
+        return (
+            f"🚨 **BAGGUARD Alert [{dev}] — Light Sensor**: "
+            f"Brightness **{payload.value:.1f}%** exceeded limit `{payload.limit:.1f}%`."
+        )
+    if kind == "gyro":
+        return (
+            f"🚨 **BAGGUARD Alert [{dev}] — Gyro / Motion**: "
+            f"Massive rotation **{payload.value:.1f} deg/s** exceeded limit `{payload.limit:.1f} deg/s`."
+        )
+    if kind == "test":
+        return f"✅ **BAGGUARD [{dev}]**: Discord alert notification test succeeded."
+    return (
+        f"🚨 **BAGGUARD Alert [{dev}] — {kind}**: "
+        f"Value **{payload.value:.2f}** exceeded limit `{payload.limit:.2f}`."
+    )
 
 
 async def _extract_wav_bytes_from_request(
@@ -396,6 +439,27 @@ def get_audio_logs(
 def clear_audio_logs() -> dict[str, object]:
     deleted = store.clear_audio_logs()
     return {"deleted_rows": deleted}
+
+
+@router.post("/alert")
+@router.post("/api/alert")
+async def notify_gateway_condition_alert(payload: GatewayAlertRequest) -> dict[str, object]:
+    """Receive an ESP32 Gateway sensor condition alert (gps/ultrasonic/light/gyro) and notify Discord."""
+    message = _format_gateway_discord_alert(payload)
+    sent = await _send_discord_message(message)
+    event = {
+        "device": payload.device,
+        "type": payload.type,
+        "value": payload.value,
+        "limit": payload.limit,
+        "lat": payload.lat,
+        "lon": payload.lon,
+        "discord_sent": sent,
+        "timestamp": _utc_now(),
+    }
+    await hub.broadcast("gateway_alert", event)
+    logger.info("Gateway condition alert [%s] value=%.2f limit=%.2f (discord_sent=%s)", payload.type, payload.value, payload.limit, sent)
+    return {"ok": True, **event}
 
 
 # =====================================================================
