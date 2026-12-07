@@ -1,0 +1,38 @@
+metric,value,unit,evidence_status,method_or_limitation
+UART PDR,100,%,Measured,4/4 matched seq 1099384222–4225; small sample
+ACK success,100,%,Measured,61/61 across 24+33+4 visible nonoverlapping packets
+First attempt ACK,98.36065573770492,%,Measured,60/61; eight retries on one packet
+UART retries,8,events,Measured,initial 24-packet excerpt only
+Early UART failed batch drops,145,events,Measured historical,"145/266; 357 retries, no ACK; separate run"
+Ultrasonic availability,99.24812030075188,%,Measured historical,264/266 valid batches; not accuracy
+IMU availability,93.98496240601504,%,Measured historical,250/266 valid batches
+Sensor sampling mean,1.0083245283,s,Measured historical,265 intervals; SD .04090186; min 1 max 1.568
+GPS fix satellites,4,satellites,Measured historical,14 in view; HDOP 3.50; indoor no fix
+Gateway uptime,2485,s,Measured,last uptime counter; 41m25s
+Sensor uptime,279.46,s,Measured historical,early run; observed span 267.206s
+Concurrent nodes,3,nodes,Measured,"1 physical + 2 simulated, gateway only"
+Unique packets,7341,packets,Measured,2423+2459+2459 cumulative counters
+Duplicate fraction,0.013620266957232362,%,Measured,"1/(7341+1), excludes malformed lines"
+Aggregate throughput,3,packets/s,Approx observed,about 1 per node per second
+Cloud publish interval mean,5.0065,s,Measured,5.015 and 4.998 s; SD .0120208
+UART serial delay mean,15,ms,Measured proxy,"44,0,1 ms; SD 25.1197; exclude -31 ms corrupted sample; not hardware latency"
+Cloud queue growth,0.2,records/s,Measured,pending 2 to 12 in 50 s
+Cloud backlog,18,records,Inferred,first replay leaves 17
+Cloud replay rate,1,records/s,Estimated,rough from adjacent events; QoS0
+Cloud drain time,22.5,s,Estimated,18/(1-.2); no final zero observed
+Cloud final queue,0,records,Scenario only,"target, not observed"
+Dashboard latency,2.81825,s,Estimated,0.015+5.0065/2+0.3; assumes network/display 0.3 s; no dashboard timestamp
+Sleep mean,10.00013725,s,Measured historical,4 cycles; min 9.999840 max 10.000244
+Battery life,21.47,h,Estimated,2000 mAh at 5V / 93.15 mA; current assumed
+Audio recording,160044,bytes,Measured historical,5 s WAV
+Audio reply,92972,bytes,Measured historical,HTTP 200 historical; 2.9 s software playback
+Node timeout,5,s,Configured,SENSOR_TIMEOUT_MS=5000; not fault injection
+Ultrasonic recovery,1,s,Estimated nominal,one batch after echo returns; not tested controlled
+Node restart recovery,15,s,Planning estimate,boot/calibration ~12 s plus margin; no controlled test
+Gateway restart recovery,30,s,Planning estimate,assumes network available; not measured
+Persistent buffer recovery,,%,Not measured,historical persistence evidence; no matched record count
+Sensor reference accuracy,,%,Not measured,no reference; skipped
+AI accuracy,,%,Excluded,user excluded
+MQTT encrypted,0,boolean,Measured,original TCP not encrypted
+Invalid API key rejection,,%,Not measured,expected 401/403 only
+Secret audit,,,Not verified,no repository/history provided

@@ -1,0 +1,235 @@
+
+--- batch #713589688 --- node=1 uptime_ms=124278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.4 cm, avg 41.9 cm (10 echoes)
+Vibration  : 45 shakes
+[E4] ACK seq=713589688 attempts=1 queued=0
+
+--- batch #713589689 --- node=1 uptime_ms=125278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.1 deg/s | peak 1.48 g
+Ultrasonic : min 53.0 cm, avg 53.7 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589689 attempts=1 queued=0
+
+--- batch #713589690 --- node=1 uptime_ms=126278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.4 cm, avg 53.5 cm (10 echoes)
+Vibration  : 48 shakes
+[E4] ACK seq=713589690 attempts=1 queued=0
+
+--- batch #713589691 --- node=1 uptime_ms=127278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.0 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.5 cm, avg 50.6 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589691 attempts=1 queued=0
+
+--- batch #713589692 --- node=1 uptime_ms=128278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.0 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 30.4 cm, avg 48.5 cm (10 echoes)
+Vibration  : 49 shakes
+[E4] ACK seq=713589692 attempts=1 queued=0
+
+--- batch #713589693 --- node=1 uptime_ms=129278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.1 0.0 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 52.0 cm, avg 52.6 cm (9 echoes)
+Vibration  : 33 shakes
+[E4] ACK seq=713589693 attempts=1 queued=0
+
+--- batch #713589694 --- node=1 uptime_ms=130278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.0 -0.1 deg/s | peak 1.47 g
+Ultrasonic : min 52.5 cm, avg 52.7 cm (10 echoes)
+Vibration  : 44 shakes
+[E4] ACK seq=713589694 attempts=1 queued=0
+
+--- batch #713589695 --- node=1 uptime_ms=131278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.4 cm, avg 45.9 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589695 attempts=1 queued=0
+
+--- batch #713589696 --- node=1 uptime_ms=132278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.4 cm, avg 30.5 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589696 attempts=1 queued=0
+[E1] queued=0 free_heap=257876
+[E3] Sleep test requires dedicated power-test boot: type s during reset prompt.
+
+--- batch #713589697 --- node=1 uptime_ms=133278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.1 0.1 -0.0 deg/s | peak 1.50 g
+Ultrasonic : min 29.7 cm, avg 40.4 cm (9 echoes)
+Vibration  : 51 shakes
+[E4] ACK seq=713589697 attempts=1 queued=0
+
+--- batch #713589698 --- node=1 uptime_ms=134278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.1 deg/s | peak 1.47 g
+Ultrasonic : min 29.7 cm, avg 37.0 cm (10 echoes)
+Vibration  : 47 shakes
+[E4] ACK seq=713589698 attempts=1 queued=0
+
+--- batch #713589699 --- node=1 uptime_ms=135278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 26.8 cm, avg 48.2 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589699 attempts=1 queued=0
+
+--- batch #713589700 --- node=1 uptime_ms=136278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.1 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 34.4 cm, avg 50.6 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589700 attempts=1 queued=0
+
+--- batch #713589701 --- node=1 uptime_ms=137278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 53.9 cm, avg 55.2 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589701 attempts=1 queued=0
+
+--- batch #713589702 --- node=1 uptime_ms=138278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 53.0 cm, avg 54.2 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589702 attempts=1 queued=0
+
+--- batch #713589703 --- node=1 uptime_ms=139278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 27.1 cm, avg 45.1 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589703 attempts=1 queued=0
+
+--- batch #713589704 --- node=1 uptime_ms=140278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.1 deg/s | peak 1.47 g
+Ultrasonic : min 29.7 cm, avg 38.5 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589704 attempts=1 queued=0
+
+--- batch #713589705 --- node=1 uptime_ms=141278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 30.4 cm, avg 46.7 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589705 attempts=1 queued=0
+
+--- batch #713589706 --- node=1 uptime_ms=142278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.0 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.5 cm, avg 49.9 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589706 attempts=1 queued=0
+
+--- batch #713589707 --- node=1 uptime_ms=143278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.0 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 51.5 cm, avg 52.1 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589707 attempts=1 queued=0
+
+--- batch #713589708 --- node=1 uptime_ms=144278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.1 deg/s | peak 1.48 g
+Ultrasonic : min 52.4 cm, avg 52.7 cm (10 echoes)
+Vibration  : 49 shakes
+[E4] ACK seq=713589708 attempts=1 queued=0
+
+--- batch #713589709 --- node=1 uptime_ms=145278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.0 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 50.3 cm, avg 51.6 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589709 attempts=1 queued=0
+
+--- batch #713589710 --- node=1 uptime_ms=146278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.1 deg/s | peak 1.48 g
+Ultrasonic : min 50.3 cm, avg 50.7 cm (10 echoes)
+Vibration  : 49 shakes
+[E4] ACK seq=713589710 attempts=1 queued=0
+
+--- batch #713589711 --- node=1 uptime_ms=147278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 30.4 cm, avg 48.4 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589711 attempts=1 queued=0
+[E1] queued=0 free_heap=257876
+[E3] Sleep test requires dedicated power-test boot: type s during reset prompt.
+
+--- batch #713589712 --- node=1 uptime_ms=148278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 29.7 cm, avg 38.6 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589712 attempts=1 queued=0
+
+--- batch #713589713 --- node=1 uptime_ms=149278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.1 deg/s | peak 1.47 g
+Ultrasonic : min 29.7 cm, avg 32.5 cm (9 echoes)
+Vibration  : 48 shakes
+[E4] ACK seq=713589713 attempts=1 queued=0
+
+--- batch #713589714 --- node=1 uptime_ms=150278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 29.4 cm, avg 45.9 cm (10 echoes)
+Vibration  : 51 shakes
+[E4] ACK seq=713589714 attempts=1 queued=0
+
+--- batch #713589715 --- node=1 uptime_ms=151278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 36.0 cm, avg 36.9 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589715 attempts=1 queued=0
+
+--- batch #713589716 --- node=1 uptime_ms=152278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.1 0.1 -0.1 deg/s | peak 1.48 g
+Ultrasonic : min 36.5 cm, avg 37.0 cm (10 echoes)
+Vibration  : 51 shakes
+[E4] ACK seq=713589716 attempts=1 queued=0
+
+--- batch #713589717 --- node=1 uptime_ms=153278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 35.2 cm, avg 36.6 cm (9 echoes)
+Vibration  : 51 shakes
+[E4] ACK seq=713589717 attempts=1 queued=0
+
+--- batch #713589718 --- node=1 uptime_ms=154278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro 0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 35.2 cm, avg 37.1 cm (10 echoes)
+Vibration  : 51 shakes
+[E4] ACK seq=713589718 attempts=1 queued=0
+
+--- batch #713589719 --- node=1 uptime_ms=155278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 40.4 cm, avg 44.0 cm (9 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589719 attempts=1 queued=0
+
+--- batch #713589720 --- node=1 uptime_ms=156278
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.25 -0.13 g | gyro -0.0 0.1 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 27.7 cm, avg 40.0 cm (10 echoes)
+Vibration  : 50 shakes
+[E4] ACK seq=713589720 attempts=1 queued=0
