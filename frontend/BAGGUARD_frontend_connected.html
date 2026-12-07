@@ -210,13 +210,15 @@ const api = {
     })();
   },
   publishNetpieSound: async (file='verified.wav') => {
+    return api.publishNetpieCommand({cmd:'sound', action:'play', file});
+  },
+  publishNetpieCommand: async command => {
     const c = getNetpieCreds();
     const topic = `bag/${NETPIE_DEVICE_NAME}/cmd`;
-    const payload = JSON.stringify({cmd:'sound', action:'play', file});
     const res = await fetch(`${NETPIE_MESSAGE_URL}?topic=${encodeURIComponent(topic)}`, {
       method:'PUT',
       headers:{Authorization:`Device ${c.id}:${c.token}`, 'Content-Type':'text/plain'},
-      body:payload
+      body:JSON.stringify(command)
     });
     if(!res.ok){
       let detail=res.statusText;
@@ -331,7 +333,7 @@ const HEAD = {
 };
 const head = k => `<header><div><small>${HEAD[k][0]}</small><h1>${HEAD[k][1]}</h1></div><div class="ic">${ico(HEAD[k][2])}</div></header>`;
 const errBox = e => `<div class="toast" role="alert">${esc(e.message||e)}</div>`;
-let state = {}, timer = null, browserRecordingActive = false;
+let state = {}, timer = null, browserRecordingActive = false, pendingAlertAction = null;
 
 function drawNav(cur){
   $('#nav').innerHTML = `<div class="brand"><div class="ic">${ico('bag')}</div>BAGGUARD</div>` +
@@ -345,6 +347,15 @@ async function sStatus(){
   const d = latest.record || {};
   const ageSec = d.recorded_at ? (Date.now()-new Date(d.recorded_at).getTime())/1000 : Infinity;
   const online = d.sensor_connected!==false && ageSec < 120;
+  const gatewayOnline = ageSec < 120;
+  const alertKeys = ['gps','ultrasonic','light','gyro'];
+  const alertKnown = alertKeys.every(k => typeof d[`alert_enabled_${k}`] === 'boolean');
+  const allAlertsOn = alertKnown && alertKeys.every(k => d[`alert_enabled_${k}`]);
+  const allAlertsOff = alertKnown && alertKeys.every(k => !d[`alert_enabled_${k}`]);
+  if (pendingAlertAction && alertKnown &&
+      (pendingAlertAction.action === 'on' ? allAlertsOn : allAlertsOff)) pendingAlertAction = null;
+  const alertTimedOut = pendingAlertAction && Date.now() - pendingAlertAction.sentAt > 15000;
+  if (alertTimedOut) pendingAlertAction = null;
   const statusText = d.sensor_connected===false ? 'เซนเซอร์ไม่เชื่อมต่อ' : online ? 'ออนไลน์' : (d.recorded_at ? 'ข้อมูลเก่า' : 'ไม่มีข้อมูล');
   const train = Number(s.train)===1;
   const list = asArray(profiles.profiles);
@@ -365,6 +376,12 @@ async function sStatus(){
       ${latest.error?`<div class="toast">${esc(latest.error)}</div>`:`<div class="mets"><div class="met"><span class="mut">แสง</span><b>${showVal(d.light_percent,'%')}</b></div><div class="met"><span class="mut">ระยะเฉลี่ย</span><b>${showVal(d.distance_avg_cm,' cm')}</b></div><div class="met"><span class="mut">การสั่น</span><b>${showVal(d.vibration_count)}</b></div></div>
       <p class="mut" style="margin-top:10px">${d.gps_fix?'GPS พบตำแหน่ง':'ยังไม่มี GPS fix'} • ${showVal(d.record_state)} • ${esc(d.device_id||'')} • ${timeText(d.recorded_at)}</p>`}
       <button class="linkbtn" data-np-setup style="margin-top:8px">ตั้งค่า NETPIE</button></div>
+    <div class="card"><h2>เงื่อนไขแจ้งเตือนของ Gateway</h2>
+      <p class="mut">GPS • ระยะทาง • แสง • Gyro</p>
+      <p style="margin-top:8px">${!alertKnown?'ยังไม่ทราบสถานะเงื่อนไข':allAlertsOn?'เปิดทุกเงื่อนไข':allAlertsOff?'ปิดทุกเงื่อนไข':'เปิดบางเงื่อนไข'}</p>
+      <button class="btn ${allAlertsOn?'mint':'teal'}" id="allAlerts" data-action="${allAlertsOn?'off':'on'}" ${!gatewayOnline||!alertKnown||pendingAlertAction?'disabled':''}>${pendingAlertAction?'กำลังรอ Gateway ยืนยัน...':allAlertsOn?'ปิดทุกเงื่อนไข':'เปิดทุกเงื่อนไข'}</button>
+      <div class="mut" role="status">${alertTimedOut?'ยังไม่พบสถานะใหม่จาก Gateway โปรดลองอีกครั้ง':!gatewayOnline?'Gateway ยังไม่ออนไลน์':!alertKnown?'อัปเดตเฟิร์มแวร์ Gateway เพื่อใช้ปุ่มนี้':pendingAlertAction?'ส่งคำสั่งแล้ว กำลังรอสถานะล่าสุดจาก Gateway':''}</div>
+    </div>
     <div class="card"><b>โปรไฟล์เสียง</b>
       <div class="mut" style="margin:6px 0 8px">เลือกโปรไฟล์ที่ Backend บันทึกไว้สำหรับตรวจสอบเสียง</div>
       <select id="profileChoice" class="field">
@@ -383,6 +400,17 @@ async function sStatus(){
    </div></div>`;
   const act = (sel, fn) => { const el=$(sel); if(el) el.onclick = async e => { const b=e.currentTarget; b.disabled=true; try{ await fn(b); route(); }catch(x){ fail(x,b); } }; };
   act('#mode', b => api.updateState({train:Number(b.dataset.to)}));
+  const allAlertsButton = $('#allAlerts');
+  allAlertsButton.onclick = async () => {
+    const action = allAlertsButton.dataset.action;
+    allAlertsButton.disabled = true;
+    try {
+      await api.publishNetpieCommand({cmd:'alert', action, value:'all'});
+      pendingAlertAction = {action, sentAt:Date.now()};
+      npCache = {t:0, rec:null};
+      route();
+    } catch(e) { fail(e,allAlertsButton); }
+  };
   act('#saveProfile', () => api.updateState({selected_profile_id:$('#profileChoice').value||null}));
   act('#saveTarget', () => api.updateState({target_word:$('#targetWord').value}));
   act('#finalizeEnroll', () => api.finalize(s.enroll_profile_id));

@@ -1252,6 +1252,19 @@ void handleCommand(const char *text) {
                strcasecmp(arg, "off") == 0 || strcmp(arg, "0") == 0 || strcasecmp(arg, "false") == 0) {
       bool on = strcasecmp(arg, "on") == 0 || strcmp(arg, "1") == 0 || strcasecmp(arg, "true") == 0;
       for (int i = 0; i < ALERT_COUNT; i++) if (k == ALERT_COUNT || k == i) alertEnabled[i] = on;
+      shadowDirty = true;
+      if (!on) {
+        for (int i = 0; i < ALERT_COUNT; i++)
+          if (k == ALERT_COUNT || k == i) {
+            alertHits[i] = 0;
+            if (alertActive[i]) {
+              float currentValue = i == ALERT_GPS ? geofenceDistM :
+                                   i == ALERT_ULTRA ? lastBatch.distAvg :
+                                   i == ALERT_LIGHT ? lightPercent : lastBatch.gyroPeak;
+              clearAlert(i, currentValue);
+            }
+          }
+      }
       postEvent("{\"event\":\"alert_config\",\"gps\":%d,\"ultrasonic\":%d,\"light\":%d,\"gyro\":%d}",
                 (int)alertEnabled[ALERT_GPS], (int)alertEnabled[ALERT_ULTRA],
                 (int)alertEnabled[ALERT_LIGHT], (int)alertEnabled[ALERT_GYRO]);
@@ -1538,6 +1551,10 @@ void publishShadow() {
           homeLocked ? "true" : "false", homeLat, homeLon, geofenceDistM,
           alertActive[ALERT_GPS] ? "true" : "false", alertActive[ALERT_ULTRA] ? "true" : "false",
           alertActive[ALERT_LIGHT] ? "true" : "false", alertActive[ALERT_GYRO] ? "true" : "false");
+  appendf(p, sizeof(p), n,
+          "\"alert_enabled_gps\":%s,\"alert_enabled_ultrasonic\":%s,\"alert_enabled_light\":%s,\"alert_enabled_gyro\":%s,",
+          alertEnabled[ALERT_GPS] ? "true" : "false", alertEnabled[ALERT_ULTRA] ? "true" : "false",
+          alertEnabled[ALERT_LIGHT] ? "true" : "false", alertEnabled[ALERT_GYRO] ? "true" : "false");
   appendf(p, sizeof(p), n,
           "\"record_state\":\"%s\",\"record_seconds\":%lu,\"last_recording\":\"%s\","
           "\"last_backend_result\":\"%s\",\"pending_uploads\":%d,",
