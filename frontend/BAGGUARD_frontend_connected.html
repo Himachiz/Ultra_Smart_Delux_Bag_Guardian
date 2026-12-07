@@ -128,6 +128,8 @@ async function http(path, options={}){
 }
 /* ============ NETPIE (read directly from the browser) ============ */
 const NETPIE_URL = 'https://api.netpie.io/v2/device/shadow/data';
+const NETPIE_MESSAGE_URL = 'https://api.netpie.io/v2/device/message';
+const NETPIE_DEVICE_NAME = 'gateway01';
 let NP = {id:'',token:''}, npSkip = false, npCache = {t:0,rec:null}, HIST = [];
 try{ NP = JSON.parse(sessionStorage.getItem('bg_np')) || NP; }catch(e){}
 try{ HIST = JSON.parse(localStorage.getItem('bg_hist')) || []; }catch(e){ HIST = []; }
@@ -194,7 +196,34 @@ const api = {
   ,verifyBrowserAudio: (file, profileId, targetWord) => {
     const fd = new FormData();
     fd.append('file', file, 'browser-test.wav');
-    return http(`/api/audio?train=0&profile_id=${encodeURIComponent(profileId||'')}&target_word=${encodeURIComponent(targetWord||'')}&response_format=json`, {method:'POST', body:fd});
+    return (async () => {
+      const key = await getApiKey();
+      const res = await fetch(CONFIG.BASE_URL + `/api/audio?train=0&profile_id=${encodeURIComponent(profileId||'')}&target_word=${encodeURIComponent(targetWord||'')}&response_format=wav`, {
+        method:'POST', body:fd, headers:{'x-api-key':key}
+      });
+      if(!res.ok){
+        let detail = res.statusText;
+        try{ const body = await res.json(); detail = body.detail || body.message || JSON.stringify(body); }catch(e){}
+        throw new Error(`HTTP ${res.status}: ${detail}`);
+      }
+      return {blob: await res.blob(), verified:true};
+    })();
+  },
+  publishNetpieSound: async (file='verified.wav') => {
+    const c = getNetpieCreds();
+    const topic = `bag/${NETPIE_DEVICE_NAME}/cmd`;
+    const payload = JSON.stringify({cmd:'sound', action:'play', file});
+    const res = await fetch(`${NETPIE_MESSAGE_URL}?topic=${encodeURIComponent(topic)}`, {
+      method:'PUT',
+      headers:{Authorization:`Device ${c.id}:${c.token}`, 'Content-Type':'text/plain'},
+      body:payload
+    });
+    if(!res.ok){
+      let detail=res.statusText;
+      try{ const body=await res.json(); detail=body.message||body.detail||JSON.stringify(body); }catch(e){}
+      throw new Error(`NETPIE command failed (${res.status}): ${detail}`);
+    }
+    return res;
   }
 };
 const asArray = x => Array.isArray(x) ? x : [];
@@ -335,7 +364,9 @@ async function sStatus(){
       const wav = await recordBrowserWav(5, p => { status.textContent = `กำลังบันทึกเสียง ${Math.round(p*5)}/5 วินาที`; });
       status.textContent = 'กำลังส่งเสียงให้ Backend ตรวจสอบ...';
       await api.verifyBrowserAudio(wav, profileId, targetWord);
-      status.textContent = 'ผ่านการตรวจสอบ';
+      status.textContent = 'ผ่านการตรวจสอบ — กำลังส่งคำสั่งให้ ESP32 เล่นเสียง';
+      await api.publishNetpieSound('verified.wav');
+      status.textContent = 'ส่งคำสั่งให้ ESP32 เล่นเสียงแล้ว';
     }catch(e){
       status.textContent = e.message || String(e);
       if(String(e.message||'').includes('HTTP 403')) status.textContent += ' — นี่คือ unauthorized และควรมีแจ้งเตือนใน Discord';
