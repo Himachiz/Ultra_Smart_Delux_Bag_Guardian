@@ -266,6 +266,40 @@ async function recordBrowserWav(seconds=5, onProgress=()=>{}){
   return new Blob([wav],{type:'audio/wav'});
 }
 
+async function startManualBrowserWav(onProgress=()=>{}){
+  if(!navigator.mediaDevices?.getUserMedia) throw new Error('เบราว์เซอร์นี้ไม่รองรับการใช้ไมโครโฟน');
+  const stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
+  const audio = new AudioContext();
+  const source = audio.createMediaStreamSource(stream);
+  const processor = audio.createScriptProcessor(4096, 1, 1);
+  const chunks = [];
+  const sourceRate = audio.sampleRate;
+  processor.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  source.connect(processor); processor.connect(audio.destination);
+  const started = Date.now();
+  const timer = setInterval(() => onProgress((Date.now()-started)/1000), 100);
+  let stopped = false;
+  return {stop: async () => {
+    if(stopped) return null;
+    stopped = true; clearInterval(timer); processor.disconnect(); source.disconnect();
+    stream.getTracks().forEach(t=>t.stop()); await audio.close();
+    const pcm = new Float32Array(chunks.reduce((n,c)=>n+c.length,0));
+    let offset=0; chunks.forEach(c=>{pcm.set(c,offset);offset+=c.length;});
+    const outRate=16000, outLen=Math.max(1,Math.round(pcm.length*outRate/sourceRate));
+    const wav = new ArrayBuffer(44+outLen*2), view = new DataView(wav);
+    const text = (pos,s) => [...s].forEach((c,i)=>view.setUint8(pos+i,c.charCodeAt(0)));
+    text(0,'RIFF'); view.setUint32(4,36+outLen*2,true); text(8,'WAVE'); text(12,'fmt ');
+    view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+    view.setUint32(24,outRate,true); view.setUint32(28,outRate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+    text(36,'data'); view.setUint32(40,outLen*2,true);
+    for(let i=0;i<outLen;i++){
+      const sample=pcm[Math.min(pcm.length-1,Math.floor(i*pcm.length/outLen))] || 0;
+      view.setInt16(44+i*2,Math.max(-1,Math.min(1,sample))*0x7fff,true);
+    }
+    return new Blob([wav],{type:'audio/wav'});
+  }};
+}
+
 async function getAlertRows(){
   const logs = await api.logs();
   return asArray(logs.logs).map((x,i)=>({
@@ -297,7 +331,7 @@ const HEAD = {
 };
 const head = k => `<header><div><small>${HEAD[k][0]}</small><h1>${HEAD[k][1]}</h1></div><div class="ic">${ico(HEAD[k][2])}</div></header>`;
 const errBox = e => `<div class="toast" role="alert">${esc(e.message||e)}</div>`;
-let state = {}, timer = null;
+let state = {}, timer = null, browserRecordingActive = false;
 
 function drawNav(cur){
   $('#nav').innerHTML = `<div class="brand"><div class="ic">${ico('bag')}</div>BAGGUARD</div>` +
@@ -354,23 +388,46 @@ async function sStatus(){
   act('#finalizeEnroll', () => api.finalize(s.enroll_profile_id));
   const recordButton = $('#recordTest');
   if(recordButton) recordButton.onclick = async () => {
-    recordButton.disabled = true;
     const status = $('#recordStatus');
+    if(recordButton._browserRecorder){
+      try{
+        status.textContent = 'กำลังหยุดและเตรียมเสียง...';
+        const recorder = recordButton._browserRecorder;
+        recordButton._browserRecorder = null;
+        browserRecordingActive = false;
+        const wav = await recorder.stop();
+        recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+        status.textContent = 'กำลังส่งเสียงให้ Backend ตรวจสอบ...';
+        await api.verifyBrowserAudio(wav, recordButton._profileId, recordButton._targetWord);
+        status.textContent = 'ผ่านการตรวจสอบ — กำลังส่งคำสั่งให้ ESP32 เล่นเสียง';
+        await api.publishNetpieSound('verified.wav');
+        status.textContent = 'ส่งคำสั่งให้ ESP32 เล่นเสียงแล้ว';
+      }catch(e){
+        status.textContent = e.message || String(e);
+        if(String(e.message||'').includes('HTTP 403')) status.textContent += ' — นี่คือ unauthorized และควรมีแจ้งเตือนใน Discord';
+        recordButton._browserRecorder = null;
+        browserRecordingActive = false;
+        recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+      }
+      return;
+    }
     try{
       const profileId = $('#profileChoice').value || s.selected_profile_id;
       if(!profileId) throw new Error('กรุณาเลือกโปรไฟล์เสียงก่อน');
       const targetWord = $('#targetWord').value.trim();
       status.textContent = 'กำลังขอสิทธิ์ใช้ไมโครโฟน...';
-      const wav = await recordBrowserWav(5, p => { status.textContent = `กำลังบันทึกเสียง ${Math.round(p*5)}/5 วินาที`; });
-      status.textContent = 'กำลังส่งเสียงให้ Backend ตรวจสอบ...';
-      await api.verifyBrowserAudio(wav, profileId, targetWord);
-      status.textContent = 'ผ่านการตรวจสอบ — กำลังส่งคำสั่งให้ ESP32 เล่นเสียง';
-      await api.publishNetpieSound('verified.wav');
-      status.textContent = 'ส่งคำสั่งให้ ESP32 เล่นเสียงแล้ว';
+      recordButton._profileId = profileId;
+      recordButton._targetWord = targetWord;
+      recordButton._browserRecorder = await startManualBrowserWav(seconds => { status.textContent = `กำลังบันทึกเสียง ${Math.floor(seconds)} วินาที — กดปุ่มเดิมเพื่อหยุด`; });
+      browserRecordingActive = true;
+      recordButton.textContent = '⏹️ หยุดและตรวจสอบเสียง';
+      status.textContent = 'กำลังอัดเสียง — กดปุ่มเดิมเพื่อหยุด';
     }catch(e){
       status.textContent = e.message || String(e);
-      if(String(e.message||'').includes('HTTP 403')) status.textContent += ' — นี่คือ unauthorized และควรมีแจ้งเตือนใน Discord';
-    }finally{ recordButton.disabled = false; }
+      recordButton._browserRecorder = null;
+      browserRecordingActive = false;
+      recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+    }
   };
 }
 
@@ -483,6 +540,7 @@ async function route(){
   if(['status','alerts','alert','map','sensors'].includes(k)) timer = setTimeout(poll, CONFIG.POLL_MS);
 }
 function poll(){
+  if(browserRecordingActive){ timer = setTimeout(poll, CONFIG.POLL_MS); return; }
   const a = document.activeElement;
   if(a && ['INPUT','SELECT'].includes(a.tagName)) timer = setTimeout(poll, CONFIG.POLL_MS); // don't wipe what the user is typing
   else route();
