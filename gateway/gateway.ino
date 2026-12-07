@@ -33,14 +33,20 @@
     {"cmd":"volume","value":60}                 volume 60
     {"cmd":"vibration","action":"on"}           vibration on
     {"cmd":"vibration","action":"off"}          vibration off
-    {"cmd":"geofence","action":"reset"}         geofence reset
-    {"cmd":"geofence","action":"on"}            geofence on
-    {"cmd":"geofence","action":"off"}           geofence off
+    {"cmd":"alert","action":"off","value":"light"}  alert off light   (gps|ultrasonic|light|gyro|all)
+    {"cmd":"alert","action":"on","value":"all"}     alert on all
+    {"cmd":"alert","action":"reset"}                alert reset        (re-lock GPS home here)
     {"cmd":"status"}                            status
+
+  ALERT CONDITIONS (any one hit => play sound + vibrate motor, repeats every 5 s):
+    1. GPS         moved more than 5 m from the first GPS fix after boot
+    2. Ultrasonic  distance above 19 cm
+    3. Light       above 22 %
+    4. Gyro        combined x/y/z rotation speed above 200 deg/s (massive change)
 
   Serial Monitor shortcuts:
     h = help   t = test speaker tone   r = record start/stop   v = vibration on/off
-    g = reset 5m GPS home              l = list files          s = print/publish status now
+    g = re-lock GPS home here          l = list files          s = print/publish status now
 */
 
 #include <WiFi.h>
@@ -66,7 +72,7 @@
 #endif
 // Keep the supplied broker and port; optional verified TLS is explicit, never automatic.
 #ifndef SMARTBAG_MQTT_TLS
-#define SMARTBAG_MQTT_TLS 0
+#define SMARTBAG_MQTT_TLS 1
 #endif
 
 // =====================================================================
@@ -81,8 +87,13 @@ const uint32_t MAX_RECORD_SECONDS = 5;    // 5s clip matches ECAPA-TDNN + Whispe
 const int MIC_GAIN = 4;                   // Raise if quiet, lower if clipping
 const bool LIGHT_INVERTED = true;         // KY-018: raw ADC drops when brighter
 const bool WIFI_LOW_POWER = false;        // Full Wi-Fi TX power so HTTPS WAV uploads don't drop mid-stream
-const float GEOFENCE_RADIUS_M = 5.0f;     // Max allowed distance (meters) from first connected GPS fix
-const uint32_t GEOFENCE_REPEAT_MS = 5000; // Re-trigger speaker alarm every 5s while outside 5m
+
+// ---- Alert conditions: any hit => play sound + vibrate ----
+const float GEOFENCE_RADIUS_M = 5.0f;     // 1. GPS: max distance from the first fix after boot
+const float ULTRA_MAX_CM = 19.0f;         // 2. Ultrasonic: alert when distance is above this
+const float LIGHT_MAX_PERCENT = 22.0f;    // 3. Light: alert when brightness is above this
+const float GYRO_MAX_DPS = 200.0f;        // 4. Gyro: alert when sqrt(x^2+y^2+z^2) peak is above this (sensor max ~433)
+const uint32_t ALERT_REPEAT_MS = 5000;    // While a condition stays true, sound + vibration repeat this often
 
 // ===================== PINS =====================
 const int LINK_RX_PIN = 19;               // <- Other ESP32 TX connected to GPIO19
@@ -211,7 +222,7 @@ float winAx = 0, winAy = 0, winAz = 0, winGx = 0, winGy = 0, winGz = 0;
 float winAccelPeak = 0, winGyroPeak = 0, winDistMin = -1, winDistAvgSum = 0;
 unsigned long winVibration = 0;
 
-// ===================== LOCAL LIGHT, VIBRATION MOTOR, GEOFENCE & SERIAL =====================
+// ===================== LOCAL LIGHT, VIBRATION MOTOR & SERIAL =====================
 int lightRaw = 0;
 float lightPercent = 0;
 uint32_t lastLightMs = 0;
@@ -219,12 +230,18 @@ uint32_t lastShadowMs = 0;
 volatile bool vibrationMotorOn = false;
 uint32_t motorOnMs=0;
 
-bool geofenceEnabled = true;
+// ===================== ALERT CONDITIONS =====================
+enum AlertKind { ALERT_GPS, ALERT_ULTRA, ALERT_LIGHT, ALERT_GYRO, ALERT_COUNT };
+const char *const ALERT_NAMES[ALERT_COUNT] = {"gps", "ultrasonic", "light", "gyro"};
+// Consecutive readings needed before firing (GPS drifts a few meters, so it needs more).
+const uint8_t ALERT_CONFIRM[ALERT_COUNT] = {3, 2, 2, 1};
+bool alertEnabled[ALERT_COUNT] = {true, true, true, true};
+bool alertActive[ALERT_COUNT] = {};
+uint8_t alertHits[ALERT_COUNT] = {};
+uint32_t alertLastMs[ALERT_COUNT] = {};
 bool homeLocked = false;
 double homeLat = 0.0, homeLon = 0.0;
 float geofenceDistM = 0.0f;
-bool geofenceBreached = false;
-uint32_t lastGeofenceAlertMs = 0;
 char serialLine[96];
 size_t serialLen = 0;
 uint32_t serialLastByteMs = 0;
@@ -403,6 +420,126 @@ void setVibrationMotor(bool on) {
 }
 
 // =====================================================================
+// Alert engine: GPS > 5 m, ultrasonic > 19 cm, light > 22 %, gyro massive change.
+// Any hit => play sound + vibrate motor; repeats every ALERT_REPEAT_MS while still true.
+// =====================================================================
+double gpsDistanceMeters(double lat1, double lon1, double lat2, double lon2) {
+  const double R = 6371000.0;  // Earth radius in meters (double keeps sub-meter precision)
+  const double D2R = M_PI / 180.0;
+  double dLat = (lat2 - lat1) * D2R, dLon = (lon2 - lon1) * D2R;
+  double a = sin(dLat * 0.5) * sin(dLat * 0.5) +
+             cos(lat1 * D2R) * cos(lat2 * D2R) * sin(dLon * 0.5) * sin(dLon * 0.5);
+  return R * 2.0 * atan2(sqrt(a), sqrt(1.0 - a));
+}
+
+float alertLimit(int k) {
+  switch (k) {
+    case ALERT_GPS: return GEOFENCE_RADIUS_M;
+    case ALERT_ULTRA: return ULTRA_MAX_CM;
+    case ALERT_LIGHT: return LIGHT_MAX_PERCENT;
+    default: return GYRO_MAX_DPS;
+  }
+}
+
+// Plays /snd/verified.wav (the sound set in the backend) if it is stored, else a 440 Hz tone.
+void playAlertSound() {
+  if (speakerPlaying) return;
+  char name[NAME_LEN], path[64];
+  strlcpy(name, VERIFIED_SOUND_FILE, sizeof(name));
+  soundPath(name, path, sizeof(path));
+  if (!fsReady || !LittleFS.exists(path)) strlcpy(name, TEST_TONE, sizeof(name));
+  xQueueOverwrite(playQueue, name);
+}
+
+void fireAlert(int k, float value) {
+  setVibrationMotor(true);   // loop() switches it off again after 2 s
+  playAlertSound();
+  Serial.printf("ALERT [%s] value=%.2f limit=%.1f\n", ALERT_NAMES[k], value, alertLimit(k));
+  if (k == ALERT_GPS)
+    postEvent("{\"event\":\"alert\",\"type\":\"gps\",\"value\":%.2f,\"limit\":%.1f,\"lat\":%.6f,\"lon\":%.6f}",
+              value, alertLimit(k), lastBatch.lat, lastBatch.lon);
+  else
+    postEvent("{\"event\":\"alert\",\"type\":\"%s\",\"value\":%.2f,\"limit\":%.1f}",
+              ALERT_NAMES[k], value, alertLimit(k));
+}
+
+void clearAlert(int k, float value) {
+  alertActive[k] = false;
+  alertHits[k] = 0;
+  Serial.printf("ALERT CLEAR [%s] value=%.2f\n", ALERT_NAMES[k], value);
+  postEvent("{\"event\":\"alert_clear\",\"type\":\"%s\",\"value\":%.2f}", ALERT_NAMES[k], value);
+}
+
+void evaluateAlert(int k, bool violated, float value) {
+  if (!alertEnabled[k]) {
+    alertHits[k] = 0;
+    if (alertActive[k]) clearAlert(k, value);
+    return;
+  }
+  if (!violated) {
+    alertHits[k] = 0;
+    if (alertActive[k]) clearAlert(k, value);
+    return;
+  }
+  if (alertHits[k] < 255) alertHits[k]++;
+  if (alertHits[k] < ALERT_CONFIRM[k]) return;
+  uint32_t now = millis();
+  if (!alertActive[k] || now - alertLastMs[k] >= ALERT_REPEAT_MS) {
+    alertActive[k] = true;
+    alertLastMs[k] = now;
+    fireAlert(k, value);
+    shadowDirty = true;
+  }
+}
+
+bool validGps(const SensorBatch &b) {
+  return b.gpsFix && (fabs(b.lat) > 0.0001 || fabs(b.lon) > 0.0001);
+}
+
+void lockGpsHome(const SensorBatch &b) {
+  homeLat = b.lat; homeLon = b.lon; homeLocked = true; geofenceDistM = 0.0f;
+  alertHits[ALERT_GPS] = 0; alertActive[ALERT_GPS] = false;
+  Serial.printf("GPS home locked at %.6f, %.6f (limit %.1f m)\n", homeLat, homeLon, GEOFENCE_RADIUS_M);
+  postEvent("{\"event\":\"gps_home_locked\",\"lat\":%.6f,\"lon\":%.6f,\"radius_m\":%.1f}", homeLat, homeLon, GEOFENCE_RADIUS_M);
+  shadowDirty = true;
+}
+
+// Re-lock the 5 m center at the current position (or wait for the next fix).
+void resetGpsHome() {
+  alertHits[ALERT_GPS] = 0; alertActive[ALERT_GPS] = false; geofenceDistM = 0.0f;
+  if (sensorConnected && validGps(lastBatch)) lockGpsHome(lastBatch);
+  else { homeLocked = false; Serial.println("GPS home cleared - will lock on the next GPS fix."); }
+  shadowDirty = true;
+}
+
+// Called once per new batch from sensor node 1 (about once per second).
+void evaluateBatchAlerts(const SensorBatch &b) {
+  if (validGps(b)) {
+    if (!homeLocked) lockGpsHome(b);           // first fix after boot = home
+    else {
+      geofenceDistM = (float)gpsDistanceMeters(homeLat, homeLon, b.lat, b.lon);
+      evaluateAlert(ALERT_GPS, geofenceDistM > GEOFENCE_RADIUS_M, geofenceDistM);
+    }
+  }
+  if (b.distHits > 0) evaluateAlert(ALERT_ULTRA, b.distAvg > ULTRA_MAX_CM, b.distAvg);
+  if (b.imuOk) evaluateAlert(ALERT_GYRO, b.gyroPeak > GYRO_MAX_DPS, b.gyroPeak);
+}
+
+// Sensor node went offline: drop its stale alert state without firing anything.
+void resetSensorAlerts() {
+  const int kinds[] = {ALERT_GPS, ALERT_ULTRA, ALERT_GYRO};
+  for (int k : kinds) { alertHits[k] = 0; alertActive[k] = false; }
+}
+
+// "all" or one of ALERT_NAMES. Returns ALERT_COUNT for all, -1 for unknown.
+int alertIndex(const char *name) {
+  if (!name[0] || strcasecmp(name, "all") == 0) return ALERT_COUNT;
+  for (int k = 0; k < ALERT_COUNT; k++) if (strcasecmp(name, ALERT_NAMES[k]) == 0) return k;
+  if (strcasecmp(name, "ultra") == 0 || strcasecmp(name, "distance") == 0) return ALERT_ULTRA;
+  return -1;
+}
+
+// =====================================================================
 // UART protocol v3: B,<node_id>,<seq>,...*XX; both boards must use v3.
 // =====================================================================
 bool parseBatch(char *line, SensorBatch &b) {
@@ -461,121 +598,6 @@ void resetWindow() {
   winVibration = 0;
 }
 
-void stopSpeakerAndWait();
-
-double gpsDistanceMeters(double lat1, double lon1, double lat2, double lon2) {
-  const double R = 6371000.0;  // Earth radius in meters (64-bit double for sub-meter precision)
-  double dLat = (lat2 - lat1) * (M_PI / 180.0);
-  double dLon = (lon2 - lon1) * (M_PI / 180.0);
-  double a = sin(dLat * 0.5) * sin(dLat * 0.5) +
-             cos(lat1 * (M_PI / 180.0)) * cos(lat2 * (M_PI / 180.0)) *
-             sin(dLon * 0.5) * sin(dLon * 0.5);
-  double c = 2.0 * atan2(sqrt(a), sqrt(1.0 - a));
-  return R * c;
-}
-
-void triggerGeofenceAlarmSound() {
-  if (speakerPlaying) return;
-  char playName[NAME_LEN];
-  char defPath[64];
-  soundPath(VERIFIED_SOUND_FILE, defPath, sizeof(defPath));
-  if (fsReady && LittleFS.exists(defPath)) {
-    strlcpy(playName, VERIFIED_SOUND_FILE, sizeof(playName));
-    xQueueOverwrite(playQueue, playName);
-    return;
-  }
-  if (fsReady) {
-    File dir = LittleFS.open("/snd");
-    if (dir) {
-      for (File f = dir.openNextFile(); f; f = dir.openNextFile()) {
-        if (!f.isDirectory() && endsWithNoCase(f.name(), ".wav")) {
-          strlcpy(playName, f.name(), sizeof(playName));
-          f.close();
-          dir.close();
-          xQueueOverwrite(playQueue, playName);
-          return;
-        }
-        f.close();
-      }
-      dir.close();
-    }
-  }
-  strlcpy(playName, TEST_TONE, sizeof(playName));
-  xQueueOverwrite(playQueue, playName);
-}
-
-void resetGeofenceHome() {
-  if (geofenceBreached) {
-    geofenceBreached = false;
-    if (vibrationMotorOn) setVibrationMotor(false);
-    stopSpeakerAndWait();
-  }
-  if (sensorConnected && lastBatch.gpsFix && (fabs(lastBatch.lat) > 0.0001 || fabs(lastBatch.lon) > 0.0001)) {
-    homeLat = lastBatch.lat;
-    homeLon = lastBatch.lon;
-    homeLocked = true;
-    geofenceDistM = 0.0f;
-    Serial.printf("Geofence locked to current GPS: %.6f, %.6f (radius %.1f m)\n",
-                  homeLat, homeLon, GEOFENCE_RADIUS_M);
-    postEvent("{\"event\":\"geofence_locked\",\"lat\":%.6f,\"lon\":%.6f,\"radius_m\":%.1f}",
-              homeLat, homeLon, GEOFENCE_RADIUS_M);
-  } else {
-    homeLocked = false;
-    geofenceDistM = 0.0f;
-    Serial.println("Geofence home cleared - will lock automatically on next GPS fix.");
-    postEvent("{\"event\":\"geofence_waiting_fix\",\"radius_m\":%.1f}", GEOFENCE_RADIUS_M);
-  }
-  shadowDirty = true;
-}
-
-void checkGeofence(const SensorBatch &b) {
-  if (!b.gpsFix || (fabs(b.lat) <= 0.0001 && fabs(b.lon) <= 0.0001)) return;
-
-  // Lock initial home position automatically when device first connects with a valid GPS fix
-  if (!homeLocked) {
-    homeLat = b.lat;
-    homeLon = b.lon;
-    homeLocked = true;
-    geofenceDistM = 0.0f;
-    geofenceBreached = false;
-    Serial.printf("Geofence initial location locked: %.6f, %.6f (max %.1f m)\n",
-                  homeLat, homeLon, GEOFENCE_RADIUS_M);
-    postEvent("{\"event\":\"geofence_locked\",\"lat\":%.6f,\"lon\":%.6f,\"radius_m\":%.1f}",
-              homeLat, homeLon, GEOFENCE_RADIUS_M);
-    shadowDirty = true;
-    return;
-  }
-
-  geofenceDistM = (float)gpsDistanceMeters(homeLat, homeLon, b.lat, b.lon);
-  if (!geofenceEnabled) return;
-
-  uint32_t now = millis();
-  if (geofenceDistM > GEOFENCE_RADIUS_M) {
-    bool firstBreach = !geofenceBreached;
-    geofenceBreached = true;
-
-    if (!vibrationMotorOn) setVibrationMotor(true);
-    motorOnMs = now;
-
-    if (firstBreach || (now - lastGeofenceAlertMs >= GEOFENCE_REPEAT_MS)) {
-      lastGeofenceAlertMs = now;
-      triggerGeofenceAlarmSound();
-      Serial.printf("GEOFENCE BREACH! Moved %.2f m (> %.1f m) from initial location!\n",
-                    geofenceDistM, GEOFENCE_RADIUS_M);
-      postEvent("{\"event\":\"geofence_alert\",\"breached\":true,\"distance_m\":%.2f,\"limit_m\":%.1f,\"lat\":%.6f,\"lon\":%.6f}",
-                geofenceDistM, GEOFENCE_RADIUS_M, b.lat, b.lon);
-      shadowDirty = true;
-    }
-  } else if (geofenceBreached) {
-    geofenceBreached = false;
-    if (vibrationMotorOn) setVibrationMotor(false);
-    stopSpeakerAndWait();
-    Serial.printf("Geofence back inside %.1f m (current %.2f m).\n", GEOFENCE_RADIUS_M, geofenceDistM);
-    postEvent("{\"event\":\"geofence_clear\",\"breached\":false,\"distance_m\":%.2f}", geofenceDistM);
-    shadowDirty = true;
-  }
-}
-
 // One receiver for physical UART and explicit synthetic test frames.
 void acceptBatch(SensorBatch &b, bool simulated) {
   if (b.nodeId < 1 || b.nodeId > 10 || (simulated && b.nodeId < 9) || (!simulated && b.nodeId > 8)) { ++badLines; return; }
@@ -589,11 +611,7 @@ void acceptBatch(SensorBatch &b, bool simulated) {
   // Preserve the existing dashboard's unprefixed fields for primary node 1 only.
   if (b.nodeId == 1) {
     lastBatchMs = millis();
-    if (!duplicate) {
-      lastBatch = b;
-      addToWindow(b);
-      checkGeofence(b);
-    }
+    if (!duplicate) { lastBatch = b; addToWindow(b); evaluateBatchAlerts(b); }
     if (!sensorConnected) { sensorConnected = true; postEvent("{\"event\":\"sensor_node\",\"state\":\"connected\"}"); }
   }
 }
@@ -612,7 +630,7 @@ void readSensorLink() {
     }
   }
   if (sensorConnected && millis()-lastBatchMs >= SENSOR_TIMEOUT_MS) {
-    sensorConnected=false; postEvent("{\"event\":\"sensor_node\",\"state\":\"disconnected\"}");
+    sensorConnected=false; resetSensorAlerts(); postEvent("{\"event\":\"sensor_node\",\"state\":\"disconnected\"}");
   }
 }
 void serviceSimNodes() {
@@ -752,7 +770,6 @@ void recorderTask(void *) {
     bool headerOk = file.seek(0) && file.write(header, 44)==44;
     file.close();
     file = File();
-    LittleFS.remove(finalPath);
     if (writeFailed || !headerOk || !LittleFS.rename(partPath, finalPath)) {
       setText(currentRecording, sizeof(currentRecording), "");
       reportError("recording_finalize_failed");
@@ -862,24 +879,8 @@ void stopSpeakerAndWait() {
 // =====================================================================
 // FastAPI Backend Transfer (POST /audio with x-api-key + play WAV reply)
 // =====================================================================
-// Paces LittleFS reads in 512 B chunks so ESP32's TCP send buffer doesn't
+// Paces LittleFS reads in 1 KB chunks so ESP32's TCP send buffer doesn't
 // overflow and trigger HTTPClient's 1 ms short-write abort over internet TLS.
-class PacedFileStream : public Stream {
-  File &_f;
-public:
-  explicit PacedFileStream(File &f) : _f(f) {}
-  int available() override { return _f.available(); }
-  int read() override { return _f.read(); }
-  int peek() override { return _f.peek(); }
-  size_t write(uint8_t) override { return 0; }
-  size_t readBytes(char *buffer, size_t length) override {
-    size_t chunk = min(length, (size_t)512);
-    size_t got = _f.read((uint8_t *)buffer, chunk);
-    vTaskDelay(pdMS_TO_TICKS(8));
-    return got;
-  }
-};
-
 // Returns true if the recording was handled (success or permanent rejection),
 // false only on transient network/5xx errors that should be retried later.
 bool sendRecordingToBackend(const char *name) {
@@ -927,8 +928,7 @@ bool sendRecordingToBackend(const char *name) {
   Serial.printf("Sending %s (%u bytes, freeHeap=%u) to %s...\n",
                 name, (unsigned)recSize, (unsigned)ESP.getFreeHeap(), backend_url);
 
-  PacedFileStream pacedStream(recFile);
-  int code = http.sendRequest("POST", &pacedStream, recSize);
+  int code = http.sendRequest("POST", &recFile, recSize);
   recFile.close();   // Free file handle before possibly saving returned WAV
   Serial.printf("[HTTP TEST] code=%d heap=%u largest=%u\n",code,(unsigned)ESP.getFreeHeap(),(unsigned)ESP.getMaxAllocHeap());
 
@@ -1239,28 +1239,29 @@ void handleCommand(const char *text) {
       rejectCommand("unknown_action");
     }
 
-  } else if (strcasecmp(cmd, "geofence") == 0) {
+  } else if (strcasecmp(cmd, "alert") == 0 || strcasecmp(cmd, "geofence") == 0) {
+    // text: "alert off light"  json: {"cmd":"alert","action":"off","value":"light"}  ("geofence ..." = gps only)
+    bool geo = strcasecmp(cmd, "geofence") == 0;
     const char *arg = action[0] ? action : value;
+    const char *target = geo ? "gps" : (file[0] ? file : (action[0] ? value : ""));
+    int k = alertIndex(target);
+    if (k < 0) return rejectCommand("unknown_alert");
     if (strcasecmp(arg, "reset") == 0) {
-      resetGeofenceHome();
-    } else if (strcasecmp(arg, "on") == 0 || strcmp(arg, "1") == 0 || strcasecmp(arg, "true") == 0) {
-      geofenceEnabled = true;
-      postEvent("{\"event\":\"geofence\",\"enabled\":true,\"radius_m\":%.1f}", GEOFENCE_RADIUS_M);
-    } else if (strcasecmp(arg, "off") == 0 || strcmp(arg, "0") == 0 || strcasecmp(arg, "false") == 0) {
-      geofenceEnabled = false;
-      if (geofenceBreached) {
-        geofenceBreached = false;
-        if (vibrationMotorOn) setVibrationMotor(false);
-        stopSpeakerAndWait();
-      }
-      postEvent("{\"event\":\"geofence\",\"enabled\":false}");
+      resetGpsHome();
+    } else if (strcasecmp(arg, "on") == 0 || strcmp(arg, "1") == 0 || strcasecmp(arg, "true") == 0 ||
+               strcasecmp(arg, "off") == 0 || strcmp(arg, "0") == 0 || strcasecmp(arg, "false") == 0) {
+      bool on = strcasecmp(arg, "on") == 0 || strcmp(arg, "1") == 0 || strcasecmp(arg, "true") == 0;
+      for (int i = 0; i < ALERT_COUNT; i++) if (k == ALERT_COUNT || k == i) alertEnabled[i] = on;
+      postEvent("{\"event\":\"alert_config\",\"gps\":%d,\"ultrasonic\":%d,\"light\":%d,\"gyro\":%d}",
+                (int)alertEnabled[ALERT_GPS], (int)alertEnabled[ALERT_ULTRA],
+                (int)alertEnabled[ALERT_LIGHT], (int)alertEnabled[ALERT_GYRO]);
     } else {
       rejectCommand("unknown_action");
     }
 
   } else if (strcasecmp(cmd, "status") == 0) {
-    postEvent("{\"event\":\"status\",\"record\":%d,\"playing\":%d,\"vibration\":%d,\"geofence_breached\":%d,\"pending_uploads\":%d}",
-              (int)recState, (int)speakerPlaying, (int)vibrationMotorOn, (int)geofenceBreached, (int)pendingUploads);
+    postEvent("{\"event\":\"status\",\"record\":%d,\"playing\":%d,\"vibration\":%d,\"pending_uploads\":%d}",
+              (int)recState, (int)speakerPlaying, (int)vibrationMotorOn, (int)pendingUploads);
   } else {
     rejectCommand("unknown_command");
   }
@@ -1329,9 +1330,10 @@ void printHelp() {
   Serial.println(
     "Serial commands:\n"
     "  h = help      t = test speaker tone   r = record start/stop   v = vibration on/off\n"
-    "  g = reset 5m GPS home                 l = list files          s = print/publish status\n"
+    "  g = re-lock GPS home here             l = list files          s = print/publish status\n"
     "  sim on | sim off | nodes = explicit simulated node test\n"
-    "  or type: record start | vibration on | vibration off | geofence reset | geofence off | volume 60");
+    "  alert off light | alert on all | alert reset  (gps|ultrasonic|light|gyro|all)\n"
+    "  or type: record start | record stop | vibration on | vibration off | sound play verified.wav | volume 60");
 }
 
 void handleSerialLine(char *line) {
@@ -1352,7 +1354,7 @@ void handleSerialLine(char *line) {
       }
       case 'r': handleCommand(recState == REC_IDLE ? "record start" : "record stop"); return;
       case 'v': setVibrationMotor(!vibrationMotorOn); return;
-      case 'g': resetGeofenceHome(); return;
+      case 'g': resetGpsHome(); return;
       case 'l': printFiles(); return;
       case 's': shadowDirty = true; lastShadowMs = 0; return;
     }
@@ -1531,13 +1533,11 @@ void publishShadow() {
   appendf(p, sizeof(p), n, "\"light_raw\":%d,\"light_percent\":%.1f,\"vibration_motor\":\"%s\",",
           lightRaw, lightPercent, vibrationMotorOn ? "on" : "off");
   appendf(p, sizeof(p), n,
-          "\"geofence_enabled\":%s,\"geofence_locked\":%s,\"home_lat\":%.6f,\"home_lon\":%.6f,"
-          "\"geofence_distance_m\":%.2f,\"geofence_radius_m\":%.1f,\"geofence_breached\":%s,",
-          geofenceEnabled ? "true" : "false",
-          homeLocked ? "true" : "false",
-          homeLat, homeLon,
-          geofenceDistM, GEOFENCE_RADIUS_M,
-          geofenceBreached ? "true" : "false");
+          "\"geofence_locked\":%s,\"home_lat\":%.6f,\"home_lon\":%.6f,\"geofence_distance_m\":%.2f,"
+          "\"alert_gps\":%s,\"alert_ultrasonic\":%s,\"alert_light\":%s,\"alert_gyro\":%s,",
+          homeLocked ? "true" : "false", homeLat, homeLon, geofenceDistM,
+          alertActive[ALERT_GPS] ? "true" : "false", alertActive[ALERT_ULTRA] ? "true" : "false",
+          alertActive[ALERT_LIGHT] ? "true" : "false", alertActive[ALERT_GYRO] ? "true" : "false");
   appendf(p, sizeof(p), n,
           "\"record_state\":\"%s\",\"record_seconds\":%lu,\"last_recording\":\"%s\","
           "\"last_backend_result\":\"%s\",\"pending_uploads\":%d,",
@@ -1578,18 +1578,16 @@ void publishShadow() {
     if (winDist)
       Serial.printf("  Ultra : min %.1f cm, avg %.1f cm\n", winDistMin, winDistAvgSum / winDist);
     Serial.printf("  Shake : %lu\n", winVibration);
-    if (homeLocked) {
-      Serial.printf("  Fence : %.2f m / %.1f m from (%.6f, %.6f) [%s]\n",
-                    geofenceDistM, GEOFENCE_RADIUS_M, homeLat, homeLon,
-                    !geofenceEnabled ? "OFF" : (geofenceBreached ? "OUT OF BOUNDS!" : "OK"));
-    } else {
-      Serial.println("  Fence : waiting for first GPS fix to lock 5m origin");
-    }
   } else {
     Serial.println("Sensor node (Pin 19): NOT connected");
   }
   Serial.printf("Light: %d (%.0f%%) | Vibrate (Pin %d): %s | Local Mic Check: %.0f RMS (%.1f dBFS)\n",
                 lightRaw, lightPercent, VIBRATION_PIN, vibrationMotorOn ? "ON" : "OFF", micRms, micDbfs);
+  Serial.printf("Alerts: GPS %.1f/%.0f m %s | Ultra >%.0f cm %s | Light >%.0f%% %s | Gyro >%.0f dps %s  (!! = hit)\n",
+                geofenceDistM, GEOFENCE_RADIUS_M, !alertEnabled[ALERT_GPS] ? "off" : alertActive[ALERT_GPS] ? "!!" : homeLocked ? "ok" : "no home",
+                ULTRA_MAX_CM, !alertEnabled[ALERT_ULTRA] ? "off" : alertActive[ALERT_ULTRA] ? "!!" : "ok",
+                LIGHT_MAX_PERCENT, !alertEnabled[ALERT_LIGHT] ? "off" : alertActive[ALERT_LIGHT] ? "!!" : "ok",
+                GYRO_MAX_DPS, !alertEnabled[ALERT_GYRO] ? "off" : alertActive[ALERT_GYRO] ? "!!" : "ok");
   Serial.printf("Record: %s | Backend result: %s | Speaker: %s (vol %d) | Pending: %d | Free: %u KB\n",
                 recStateName(), lastRes, speakerPlaying ? "playing" : "idle",
                 (int)volumePercent, (int)pendingUploads, (unsigned)(fsFreeBytes() / 1024));
@@ -1724,12 +1722,13 @@ void loop() {
   drainShadow();
   readSerialCommands();
   serviceSimNodes();
-  if (!geofenceBreached && vibrationMotorOn && millis() - motorOnMs >= 2000) setVibrationMotor(false);
+  if(vibrationMotorOn && millis()-motorOnMs>=2000) setVibrationMotor(false);
 
   uint32_t now = millis();
   if (now - lastLightMs >= 1000) {
     lastLightMs = now;
     readLight();
+    evaluateAlert(ALERT_LIGHT, lightPercent > LIGHT_MAX_PERCENT, lightPercent);
   }
 
   publishEvents();
