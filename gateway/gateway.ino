@@ -10,6 +10,7 @@
     - Microphone INMP441      I2S0  SCK=GPIO26, WS=GPIO25, SD=GPIO27
     - Speaker + MAX98357A     I2S1  BCLK=GPIO16, LRC=GPIO17, DIN=GPIO4
     - Light Sensor KY-018     S=GPIO34 (ADC1 = works while Wi-Fi is active)
+    - Vibration Motor         IN=GPIO12 (HIGH=ON, LOW=OFF)
 
   What it does:
     - Receives sensor batches from the other ESP32 on GPIO19.
@@ -30,10 +31,12 @@
     {"cmd":"sound","action":"stop"}             sound stop
     {"cmd":"sound","action":"delete","file":"x"}sound delete verified.wav
     {"cmd":"volume","value":60}                 volume 60
+    {"cmd":"vibration","action":"on"}           vibration on
+    {"cmd":"vibration","action":"off"}          vibration off
     {"cmd":"status"}                            status
 
   Serial Monitor shortcuts:
-    h = help   t = test speaker tone   r = record start/stop
+    h = help   t = test speaker tone   r = record start/stop   v = vibration on/off
     l = list files   s = print/publish status now
 */
 
@@ -75,6 +78,7 @@ const int SPK_LRC_PIN = 17;
 const int SPK_DIN_PIN = 4;
 
 const int LIGHT_PIN = 34;
+const int VIBRATION_PIN = 12;             // Vibration motor output (HIGH = ON, LOW = OFF)
 
 // ===================== CONSTANTS =====================
 const uint32_t MIC_SAMPLE_RATE = 16000;
@@ -168,11 +172,12 @@ float winAx = 0, winAy = 0, winAz = 0, winGx = 0, winGy = 0, winGz = 0;
 float winAccelPeak = 0, winGyroPeak = 0, winDistMin = -1, winDistAvgSum = 0;
 unsigned long winVibration = 0;
 
-// ===================== LOCAL LIGHT SENSOR & SERIAL =====================
+// ===================== LOCAL LIGHT, VIBRATION MOTOR & SERIAL =====================
 int lightRaw = 0;
 float lightPercent = 0;
 uint32_t lastLightMs = 0;
 uint32_t lastShadowMs = 0;
+volatile bool vibrationMotorOn = false;
 char serialLine[96];
 size_t serialLen = 0;
 uint32_t serialLastByteMs = 0;
@@ -332,7 +337,7 @@ bool jsonValue(const char *json, const char *key, char *out, size_t size) {
 }
 
 // =====================================================================
-// Local Light Sensor (KY-018 on GPIO 34)
+// Local Light Sensor (KY-018 on GPIO 34) & Vibration Motor (GPIO 12)
 // =====================================================================
 void readLight() {
   uint32_t sum = 0;
@@ -340,6 +345,13 @@ void readLight() {
   lightRaw = sum / 8;
   lightPercent = lightRaw * 100.0f / 4095.0f;
   if (LIGHT_INVERTED) lightPercent = 100.0f - lightPercent;
+}
+
+void setVibrationMotor(bool on) {
+  vibrationMotorOn = on;
+  digitalWrite(VIBRATION_PIN, on ? HIGH : LOW);
+  Serial.printf("Vibration motor (GPIO %d): %s\n", VIBRATION_PIN, on ? "ON" : "OFF");
+  postEvent("{\"event\":\"vibration_motor\",\"state\":\"%s\"}", on ? "on" : "off");
 }
 
 // =====================================================================
@@ -1027,9 +1039,21 @@ void handleCommand(const char *text) {
     volumePercent = constrain(atoi(value), 0, MAX_VOLUME);
     postEvent("{\"event\":\"volume\",\"value\":%d}", (int)volumePercent);
 
+  } else if (strcasecmp(cmd, "vibration") == 0 || strcasecmp(cmd, "vibrate") == 0) {
+    const char *arg = action[0] ? action : value;
+    if (strcasecmp(arg, "on") == 0 || strcasecmp(arg, "start") == 0 || strcmp(arg, "1") == 0 || strcasecmp(arg, "true") == 0) {
+      setVibrationMotor(true);
+    } else if (strcasecmp(arg, "off") == 0 || strcasecmp(arg, "stop") == 0 || strcmp(arg, "0") == 0 || strcasecmp(arg, "false") == 0) {
+      setVibrationMotor(false);
+    } else if (strcasecmp(arg, "toggle") == 0) {
+      setVibrationMotor(!vibrationMotorOn);
+    } else {
+      rejectCommand("unknown_action");
+    }
+
   } else if (strcasecmp(cmd, "status") == 0) {
-    postEvent("{\"event\":\"status\",\"record\":%d,\"playing\":%d,\"pending_uploads\":%d}",
-              (int)recState, (int)speakerPlaying, (int)pendingUploads);
+    postEvent("{\"event\":\"status\",\"record\":%d,\"playing\":%d,\"vibration\":%d,\"pending_uploads\":%d}",
+              (int)recState, (int)speakerPlaying, (int)vibrationMotorOn, (int)pendingUploads);
   } else {
     rejectCommand("unknown_command");
   }
@@ -1097,9 +1121,9 @@ void printFiles() {
 void printHelp() {
   Serial.println(
     "Serial commands:\n"
-    "  h = help      t = test speaker tone   r = record start/stop\n"
+    "  h = help      t = test speaker tone   r = record start/stop   v = vibration on/off\n"
     "  l = list files                        s = print/publish status\n"
-    "  or type: record start | record stop | sound play verified.wav | sound stop | volume 60");
+    "  or type: record start | record stop | vibration on | vibration off | sound play verified.wav | volume 60");
 }
 
 void handleSerialLine(char *line) {
@@ -1113,6 +1137,7 @@ void handleSerialLine(char *line) {
         return;
       }
       case 'r': handleCommand(recState == REC_IDLE ? "record start" : "record stop"); return;
+      case 'v': setVibrationMotor(!vibrationMotorOn); return;
       case 'l': printFiles(); return;
       case 's': shadowDirty = true; lastShadowMs = 0; return;
     }
@@ -1221,7 +1246,8 @@ void publishShadow() {
     appendf(p, sizeof(p), n, "\"distance_min_cm\":%.1f,\"distance_avg_cm\":%.1f,\"vibration_count\":%lu,",
             winDistMin, winDist ? winDistAvgSum / winDist : -1.0f, winVibration);
   }
-  appendf(p, sizeof(p), n, "\"light_raw\":%d,\"light_percent\":%.1f,", lightRaw, lightPercent);
+  appendf(p, sizeof(p), n, "\"light_raw\":%d,\"light_percent\":%.1f,\"vibration_motor\":\"%s\",",
+          lightRaw, lightPercent, vibrationMotorOn ? "on" : "off");
   appendf(p, sizeof(p), n,
           "\"record_state\":\"%s\",\"record_seconds\":%lu,\"last_recording\":\"%s\","
           "\"last_backend_result\":\"%s\",\"pending_uploads\":%d,",
@@ -1258,8 +1284,8 @@ void publishShadow() {
   } else {
     Serial.println("Sensor node (Pin 19): NOT connected");
   }
-  Serial.printf("Light: %d (%.0f%%) | Local Mic Check: %.0f RMS (%.1f dBFS)\n",
-                lightRaw, lightPercent, micRms, micDbfs);
+  Serial.printf("Light: %d (%.0f%%) | Vibrate (Pin 12): %s | Local Mic Check: %.0f RMS (%.1f dBFS)\n",
+                lightRaw, lightPercent, vibrationMotorOn ? "ON" : "OFF", micRms, micDbfs);
   Serial.printf("Record: %s | Backend result: %s | Speaker: %s (vol %d) | Pending: %d | Free: %u KB\n",
                 recStateName(), lastRes, speakerPlaying ? "playing" : "idle",
                 (int)volumePercent, (int)pendingUploads, (unsigned)(fsFreeBytes() / 1024));
@@ -1315,6 +1341,9 @@ void recoverStorage() {
 
 // =====================================================================
 void setup() {
+  pinMode(VIBRATION_PIN, OUTPUT);
+  digitalWrite(VIBRATION_PIN, LOW);
+
   Serial.begin(115200);
   Serial2.setRxBufferSize(512);
   Serial2.begin(115200, SERIAL_8N1, LINK_RX_PIN, LINK_TX_PIN);
