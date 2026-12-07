@@ -209,9 +209,6 @@ const api = {
       return {blob: await res.blob(), verified:true};
     })();
   },
-  publishNetpieSound: async (file='verified.wav') => {
-    return api.publishNetpieCommand({cmd:'sound', action:'play', file});
-  },
   publishNetpieCommand: async command => {
     const c = getNetpieCreds();
     const topic = `bag/${NETPIE_DEVICE_NAME}/cmd`;
@@ -226,6 +223,9 @@ const api = {
       throw new Error(`NETPIE command failed (${res.status}): ${detail}`);
     }
     return res;
+  },
+  publishNetpieSound: async (file='verified.wav') => {
+    return api.publishNetpieCommand({cmd:'sound', action:'play', file});
   }
 };
 const asArray = x => Array.isArray(x) ? x : [];
@@ -352,10 +352,9 @@ async function sStatus(){
   const alertKnown = alertKeys.every(k => typeof d[`alert_enabled_${k}`] === 'boolean');
   const allAlertsOn = alertKnown && alertKeys.every(k => d[`alert_enabled_${k}`]);
   const allAlertsOff = alertKnown && alertKeys.every(k => !d[`alert_enabled_${k}`]);
-  if (pendingAlertAction && alertKnown &&
-      (pendingAlertAction.action === 'on' ? allAlertsOn : allAlertsOff)) pendingAlertAction = null;
-  const alertTimedOut = pendingAlertAction && Date.now() - pendingAlertAction.sentAt > 15000;
-  if (alertTimedOut) pendingAlertAction = null;
+  if(pendingAlertAction && alertKnown && (pendingAlertAction.action==='on' ? allAlertsOn : allAlertsOff)) pendingAlertAction=null;
+  const alertTimedOut = pendingAlertAction && Date.now()-pendingAlertAction.sentAt > 15000;
+  if(alertTimedOut) pendingAlertAction=null;
   const statusText = d.sensor_connected===false ? 'เซนเซอร์ไม่เชื่อมต่อ' : online ? 'ออนไลน์' : (d.recorded_at ? 'ข้อมูลเก่า' : 'ไม่มีข้อมูล');
   const train = Number(s.train)===1;
   const list = asArray(profiles.profiles);
@@ -380,7 +379,7 @@ async function sStatus(){
       <p class="mut">GPS • ระยะทาง • แสง • Gyro</p>
       <p style="margin-top:8px">${!alertKnown?'ยังไม่ทราบสถานะเงื่อนไข':allAlertsOn?'เปิดทุกเงื่อนไข':allAlertsOff?'ปิดทุกเงื่อนไข':'เปิดบางเงื่อนไข'}</p>
       <button class="btn ${allAlertsOn?'mint':'teal'}" id="allAlerts" data-action="${allAlertsOn?'off':'on'}" ${!gatewayOnline||!alertKnown||pendingAlertAction?'disabled':''}>${pendingAlertAction?'กำลังรอ Gateway ยืนยัน...':allAlertsOn?'ปิดทุกเงื่อนไข':'เปิดทุกเงื่อนไข'}</button>
-      <div class="mut" role="status">${alertTimedOut?'ยังไม่พบสถานะใหม่จาก Gateway โปรดลองอีกครั้ง':!gatewayOnline?'Gateway ยังไม่ออนไลน์':!alertKnown?'อัปเดตเฟิร์มแวร์ Gateway เพื่อใช้ปุ่มนี้':pendingAlertAction?'ส่งคำสั่งแล้ว กำลังรอสถานะล่าสุดจาก Gateway':''}</div>
+      <div class="mut" role="status">${alertTimedOut?'ยังไม่พบสถานะใหม่จาก Gateway โปรดลองอีกครั้ง':!gatewayOnline?'Gateway ยังไม่ออนไลน์':!alertKnown?'รอข้อมูลสถานะจาก Gateway':pendingAlertAction?'ส่งคำสั่งแล้ว กำลังรอสถานะล่าสุดจาก Gateway':''}</div>
     </div>
     <div class="card"><b>โปรไฟล์เสียง</b>
       <div class="mut" style="margin:6px 0 8px">เลือกโปรไฟล์ที่ Backend บันทึกไว้สำหรับตรวจสอบเสียง</div>
@@ -401,15 +400,15 @@ async function sStatus(){
   const act = (sel, fn) => { const el=$(sel); if(el) el.onclick = async e => { const b=e.currentTarget; b.disabled=true; try{ await fn(b); route(); }catch(x){ fail(x,b); } }; };
   act('#mode', b => api.updateState({train:Number(b.dataset.to)}));
   const allAlertsButton = $('#allAlerts');
-  allAlertsButton.onclick = async () => {
+  if(allAlertsButton) allAlertsButton.onclick = async () => {
     const action = allAlertsButton.dataset.action;
     allAlertsButton.disabled = true;
-    try {
+    try{
       await api.publishNetpieCommand({cmd:'alert', action, value:'all'});
       pendingAlertAction = {action, sentAt:Date.now()};
       npCache = {t:0, rec:null};
       route();
-    } catch(e) { fail(e,allAlertsButton); }
+    }catch(e){ fail(e, allAlertsButton); }
   };
   act('#saveProfile', () => api.updateState({selected_profile_id:$('#profileChoice').value||null}));
   act('#saveTarget', () => api.updateState({target_word:$('#targetWord').value}));
