@@ -1,12 +1,11 @@
-# Smart Bag v2: setup guide
+# Ultra Smart Delux Bag Guardian: setup guide
 
 ```
-v2/
+Ultra_Smart_Delux_Bag_Guardian/
 ├── sensor_node/sensor_node.ino     upload to ESP32 #1 (sensor node)
 ├── gateway_node/gateway_node.ino   upload to ESP32 #2 (gateway), fill in SETTINGS first
 ├── control_panel/index.html        test app (open in Chrome/Edge), stands in for the mobile app
-├── README.md                       this file: wiring, cloud setup, first tests
-└── HANDOFF.md                      for the mobile app developer
+└── README.md                       this file: wiring, cloud setup, first tests
 ```
 
 The old sketches in `../gateway`, `../sensor`, `../gps_component` and `../vibrator_component` are untouched.
@@ -46,28 +45,26 @@ All GPIO numbers below are the **GPIO numbers** printed on the board (D23 = GPIO
 
 ### 2.1 Sensor node (ESP32 #1)
 
-Fill in the **Wire color** column with the jumper colors you actually used, so you can check a wire at a glance later.
-
-| Part | Part pin | → ESP32 #1 | Wire color | Notes |
-|---|---|---|---|---|
-| **GY-GPS6MV2** (NEO-6M) | VCC | VIN (5 V) | | module has its own 3.3 V regulator |
-| | GND | GND | | |
-| | TX | **GPIO27** (D27) | | GPS talks → ESP32 listens |
-| | RX | **GPIO26** (D26) | | |
-| **MPU-6050** (GY-521) | VCC | 3V3 | | |
-| | GND | GND | | |
-| | SCL | **GPIO16** (RX2) | | |
-| | SDA | **GPIO17** (TX2) | | |
-| | XDA, XCL, AD0, INT | not connected | — | |
-| **HC-SR04** | VCC | VIN (5 V) | | needs 5 V |
-| | GND | GND | | |
-| | TRIG | **GPIO32** (D32) | | 3.3 V trigger is fine |
-| | ECHO | **through divider** → **GPIO33** (D33) | | ECHO outputs 5 V, see below |
-| **KY-002** (shake switch) | S | **GPIO23** (D23) | | |
-| | middle pin (+) | **3V3** | | NOT 5 V |
-| | − | GND | | |
-| **Link to gateway** | GPIO19 (D19) | → gateway **GPIO19** | | data wire |
-| | GND | → gateway **GND** | | required |
+| Part | Part pin | → ESP32 #1 | Notes |
+|---|---|---|---|
+| **GY-GPS6MV2** (NEO-6M) | VCC | VIN (5 V) | module has its own 3.3 V regulator |
+| | GND | GND | |
+| | TX | **GPIO27** (D27) | GPS talks → ESP32 listens |
+| | RX | **GPIO26** (D26) | |
+| **MPU-6050** (GY-521) | VCC | 3V3 | |
+| | GND | GND | |
+| | SCL | **GPIO16** (RX2) | |
+| | SDA | **GPIO17** (TX2) | |
+| | XDA, XCL, AD0, INT | not connected | — |
+| **HC-SR04** | VCC | VIN (5 V) | needs 5 V |
+| | GND | GND | |
+| | TRIG | **GPIO32** (D32) | 3.3 V trigger is fine |
+| | ECHO | **through divider** → **GPIO33** (D33) | ECHO outputs 5 V, see below |
+| **KY-002** (shake switch) | S | **GPIO23** (D23) | |
+| | middle pin (+) | **3V3** | NOT 5 V |
+| | − | GND | |
+| **Link to gateway** | GPIO19 (D19) | → gateway **GPIO19** | data wire |
+| | GND | → gateway **GND** | required |
 
 On this board the RX2/TX2 pins are free for the MPU-6050 because the link to the gateway uses GPIO19 instead of the default Serial2 pins.
 
@@ -86,32 +83,32 @@ On this board the RX2/TX2 pins are free for the MPU-6050 because the link to the
 
 ### 2.2 Gateway (ESP32 #2)
 
-| Part | Part pin | → ESP32 #2 | Wire color | Notes |
-|---|---|---|---|---|
-| **INMP441** mic | VDD | 3V3 | | |
-| | GND | GND | | |
-| | SCK | **GPIO26** (D26) | | |
-| | WS | **GPIO25** (D25) | | |
-| | SD | **GPIO27** (D27) | | |
-| | L/R | **GND** | | selects left channel (required, don't leave floating) |
-| **MAX98357A** amp | VIN | VIN (5 V) | | |
-| | GND | GND | | |
-| | BCLK | **GPIO16** (RX2) | | |
-| | LRC | **GPIO17** (TX2) | | |
-| | DIN | **GPIO4** (D4) | | |
-| | GAIN | not connected | — | 9 dB default |
-| | SD | not connected | — | has internal pull-up = on |
-| | + / − (speaker side) | speaker's 2 wires | | **never** connect a speaker wire to GND |
-| **KY-018** light | S | **GPIO34** (D34) | | analog input |
-| | middle pin (+) | **3V3** | | NOT 5 V |
-| | − | GND | | |
-| **Vibrator** (2N7000 gate) | via 220 Ω | **GPIO13** (D13) | | full circuit below |
-| | 2N7000 source | GND | | |
-| | motor + / diode stripe | 3V3 | | |
-| **Link from sensor node** | GPIO19 (D19) | ← sensor **GPIO19** | | |
-| | GND | ← sensor **GND** | | |
+| Part | Part pin | → ESP32 #2 | Notes |
+|---|---|---|---|
+| **INMP441** mic | VDD | 3V3 | |
+| | GND | GND | |
+| | SCK | **GPIO26** (D26) | |
+| | WS | **GPIO25** (D25) | |
+| | SD | **GPIO27** (D27) | |
+| | L/R | **GND** | selects left channel (required, don't leave floating) |
+| **MAX98357A** amp | VIN | VIN (5 V) | |
+| | GND | GND | |
+| | BCLK | **GPIO16** (RX2) | |
+| | LRC | **GPIO17** (TX2) | |
+| | DIN | **GPIO4** (D4) | |
+| | GAIN | not connected | 9 dB default |
+| | SD | not connected | has internal pull-up = on |
+| | + / − (speaker side) | speaker's 2 wires | **never** connect a speaker wire to GND |
+| **KY-018** light | S | **GPIO34** (D34) | analog input |
+| | middle pin (+) | **3V3** | NOT 5 V |
+| | − | GND | |
+| **Vibrator** (2N7000 gate) | via 220 Ω | **GPIO12** (D12) | full circuit below |
+| | 2N7000 source | GND | |
+| | motor + / diode stripe | 3V3 | |
+| **Link from sensor node** | GPIO19 (D19) | ← sensor **GPIO19** | |
+| | GND | ← sensor **GND** | |
 
-GPIO21 on the gateway is reserved by the code as the link's unused "send" pin. Leave it empty.
+GPIO21 on the gateway is reserved by the code as the link's unused "send" pin because only sensornode send to gateway. Leave it empty.
 
 **Vibration motor driver.** Your transistor is a **2N7000** (N-channel MOSFET). Hold it with the **flat side facing you, legs down**. The legs are, left to right: **S**ource, **G**ate, **D**rain.
 
@@ -177,7 +174,7 @@ The control panel uses the **same gateway Client ID + Token** (leave "Gateway al
 
 ```sql
 -- Prototype access rules: the gateway and the control panel use the public
--- (publishable/anon) key. The app developer should tighten these later (HANDOFF.md).
+-- (publishable/anon) key.
 create policy "bag read"   on storage.objects for select to anon using      (bucket_id in ('recordings','sounds'));
 create policy "bag upload" on storage.objects for insert to anon with check (bucket_id in ('recordings','sounds'));
 create policy "bag update" on storage.objects for update to anon using      (bucket_id in ('recordings','sounds'));
@@ -257,4 +254,3 @@ GPS note: the first fix needs **open sky** and can take 1–5 minutes from a col
 * Recording: max **30 s** each (`MAX_RECORD_SECONDS`), 16 kHz mono. Recordings are saved to flash first, then uploaded, and deleted from the device once the upload succeeds. If Wi-Fi is down, they wait and retry.
 * Sounds: about **1.9 MB** total device storage, shared with recordings waiting to upload. At 16 kHz mono that's about 25–30 s of clips.
 * The gateway uses HTTPS but doesn't check Supabase's certificate (`setInsecure`). That's fine for a prototype; a production device should pin the certificate.
-* The Supabase rules above let anyone who has the publishable key read and delete files in those two buckets. Fine while it's only you. Before real users, follow the security section in `HANDOFF.md`.
