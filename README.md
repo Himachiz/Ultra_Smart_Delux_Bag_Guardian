@@ -5,8 +5,7 @@ Ultra_Smart_Delux_Bag_Guardian/
 ├── sensor_node/sensor_node.ino     upload to ESP32 #1 (sensor node)
 ├── gateway_node/gateway_node.ino   upload to ESP32 #2 (gateway), fill in SETTINGS first
 ├── control_panel/index.html        test app (open in Chrome/Edge), stands in for the mobile app
-├── README.md                       this file: wiring, cloud setup, first tests
-└── HANDOFF.md                      for the mobile app developer
+└── README.md                       this file: wiring, cloud setup, first tests
 ```
 
 The old sketches in `../gateway`, `../sensor`, `../gps_component` and `../vibrator_component` are untouched.
@@ -175,7 +174,7 @@ The control panel uses the **same gateway Client ID + Token** (leave "Gateway al
 
 ```sql
 -- Prototype access rules: the gateway and the control panel use the public
--- (publishable/anon) key. The app developer should tighten these later (HANDOFF.md).
+-- (publishable/anon) key.
 create policy "bag read"   on storage.objects for select to anon using      (bucket_id in ('recordings','sounds'));
 create policy "bag upload" on storage.objects for insert to anon with check (bucket_id in ('recordings','sounds'));
 create policy "bag update" on storage.objects for update to anon using      (bucket_id in ('recordings','sounds'));
@@ -255,4 +254,3 @@ GPS note: the first fix needs **open sky** and can take 1–5 minutes from a col
 * Recording: max **30 s** each (`MAX_RECORD_SECONDS`), 16 kHz mono. Recordings are saved to flash first, then uploaded, and deleted from the device once the upload succeeds. If Wi-Fi is down, they wait and retry.
 * Sounds: about **1.9 MB** total device storage, shared with recordings waiting to upload. At 16 kHz mono that's about 25–30 s of clips.
 * The gateway uses HTTPS but doesn't check Supabase's certificate (`setInsecure`). That's fine for a prototype; a production device should pin the certificate.
-* The Supabase rules above let anyone who has the publishable key read and delete files in those two buckets. Fine while it's only you. Before real users, follow the security section in `HANDOFF.md`.
