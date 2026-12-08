@@ -214,13 +214,6 @@ bool simulateNodes = false;
 uint32_t lastSimMs = 0;
 unsigned long simSeq = 0;
 bool linkOverflow = false;
-void sendAck(unsigned long nodeId, unsigned long seq, bool legacy) {
-  char body[32];
-  if (legacy) snprintf(body,sizeof(body),"A,%lu",seq);
-  else snprintf(body, sizeof(body), "A,%lu,%lu", nodeId, seq);
-  uint8_t sum=0; for (const char *p=body; *p; ++p) sum ^= (uint8_t)*p;
-  Serial2.printf("%s*%02X\n", body, sum);
-}
 size_t linkLen = 0;
 
 // 5-second aggregation window for NETPIE shadow
@@ -260,6 +253,7 @@ struct AlertNotifyMsg {
   uint8_t retries;
 };
 QueueHandle_t alertNotifyQueue = nullptr;
+bool sendDiscordAlertNotification(const AlertNotifyMsg &msg);
 char serialLine[96];
 size_t serialLen = 0;
 uint32_t serialLastByteMs = 0;
@@ -267,6 +261,13 @@ uint32_t serialLastByteMs = 0;
 // =====================================================================
 // Small helpers
 // =====================================================================
+void sendAck(unsigned long nodeId, unsigned long seq, bool legacy) {
+  char body[32];
+  if (legacy) snprintf(body,sizeof(body),"A,%lu",seq);
+  else snprintf(body, sizeof(body), "A,%lu,%lu", nodeId, seq);
+  uint8_t sum=0; for (const char *p=body; *p; ++p) sum ^= (uint8_t)*p;
+  Serial2.printf("%s*%02X\n", body, sum);
+}
 void setText(char *dst, size_t size, const char *src) {
   portENTER_CRITICAL(&stateMux);
   strlcpy(dst, src, size);
