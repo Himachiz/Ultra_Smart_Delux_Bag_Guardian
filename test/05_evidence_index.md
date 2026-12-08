@@ -1,0 +1,11 @@
+# Evidence index
+- Attached Pasted text(20261207-094127).txt: 266 batches; early UART failure, sensor availability and cadence.
+- Attached Pasted text(20261207-103631).txt: 33 consecutive ACK, sequences 713589688–720.
+- Chat initial recovery: sequences 713589576–599, 24 ACK, eight retries, queue 6→0.
+- Chat gateway baseline: sequences 1272771272–1281, unique counter 80.
+- Chat scalability: node counters 260/223/223, all online.
+- Chat outage: uptime 310–360, pending 2→12; reconnect around uptime 395, six replay events, last pending 13.
+- Chat matched timestamps 18:23:31–45: seq 1099384222–4225; gateway uptime 2485, counters 2423/2459/2459; publish at 33.247, 38.262, 43.260.
+- Historical sessions: GPS fix, sleep timings, isolated NETPIE 5/5, HTTP 200 and WAV playback; see earlier SmartBag_Test_Evidence notes. Not one integrated run.
+- Source: SmartBag_Latest(1).zip, gateway.ino lines 95,102–103,388,749,765,1173,1376,1407,1518–1524; sensor_node.ino lines 21–35,385–403,469–471. Source GPIO13 differs from runtime pin12.
+- Rubric: Embedded System (CEDT) - Final Project 2026(1).pdf, sections II, II′, III, IV, VI, timeline.

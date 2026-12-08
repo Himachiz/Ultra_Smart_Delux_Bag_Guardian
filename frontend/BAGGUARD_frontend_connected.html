@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAGGUARD</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#173a40;--teal:#00826f;--teal-d:#006d5d;--mint:#cbf3de;--mint-s:#e0f1eb;--bg:#f2f6f6;--card:#fff;--mut:#5f747a;--line:#e3ecec;--red:#a12d28;--red-s:#ffedea;--amb:#8a5a1c;--amb-s:#fff1db;--r:20px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:grid;grid-template-columns:1fr;min-height:100vh}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 6px 12px;z-index:5;border-top:1px solid var(--line)}
+nav .brand{display:none}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut);text-decoration:none;padding:8px 14px;border-radius:16px}
+nav a:hover{background:var(--bg);color:var(--teal)}
+nav a.on{background:var(--mint-s);color:var(--teal);font-weight:600}
+main{padding:20px 16px 110px;max-width:1200px;width:100%}
+header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+header small{color:var(--mut);font-size:13px}
+header h1{font-size:30px;font-weight:600;line-height:1.3}
+.ic{background:var(--mint-s);color:var(--teal);width:48px;height:48px;border-radius:16px;display:grid;place-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.card h2{font-size:18px;font-weight:600;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:500;background:var(--mint-s);color:var(--teal)}
+.pill.red{background:#fcd9d4;color:var(--red)}.pill.amb{background:var(--amb-s);color:var(--amb)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.hero{border-radius:24px;padding:22px;background:var(--ink);color:#fff}
+.hero h2{font-size:34px;font-weight:600;margin:10px 0 4px;color:inherit}
+.hero p{opacity:.8}
+.hero.wait{background:var(--amb-s);color:var(--amb)}
+.btn{display:block;width:100%;padding:15px;border-radius:16px;font-weight:600;font-size:16px;margin:16px 0 10px;transition:background .15s}
+.btn.mint{background:var(--mint);color:var(--ink)}.btn.mint:hover{background:#b6e9cd}
+.btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.6;cursor:default}
+.tag{font-size:12px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.15)}
+.hero.wait .tag{background:#f5e4c8}
+.link{color:var(--teal);font-weight:600;font-size:14px;text-decoration:none}
+.item{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff;width:100%;text-align:left;margin-bottom:10px;transition:background .15s}
+.item:hover{background:var(--bg)}
+.item.sel{background:var(--mint-s);border-color:#cdeadd}
+.item.sel.red{background:var(--red-s);border-color:#fadcd8}
+.item .t{flex:1}.item b{display:block}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #b7c6c8;flex:none;display:grid;place-items:center}
+.sel .radio{background:var(--teal);border-color:var(--teal)}.sel.red .radio{background:var(--red);border-color:var(--red)}
+.sel .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.note{background:var(--mint-s);border-radius:var(--r);padding:16px;margin-top:14px}
+.note.gray{background:#e9eef0}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.met{background:var(--bg);border-radius:16px;padding:12px}
+.met b{display:block;font-size:20px;margin-top:2px}
+.chart svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--bg);text-align:left;padding:10px 14px;color:var(--mut);font-weight:500}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:14px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto}
+.map{position:relative;border-radius:20px;overflow:hidden;background:#e3eee7;aspect-ratio:4/3}
+.sensor-panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.sensor-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+.sensor-panel h2{font-size:18px;margin-bottom:8px}
+.sensor-value{font-size:32px;font-weight:600;color:var(--teal);margin:12px 0 4px}
+.linkbtn{color:var(--teal);font-weight:600;font-size:14px;text-decoration:underline}
+.sk{background:linear-gradient(90deg,#e6eded,#f4f8f8,#e6eded);height:120px;border-radius:20px}
+.toast{background:var(--red-s);color:var(--red);padding:12px 16px;border-radius:14px;margin-bottom:14px;font-size:14px}
+.src{position:fixed;top:8px;right:8px;font-size:11px;background:var(--ink);color:#fff;padding:3px 10px;border-radius:99px;z-index:30;opacity:.8}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+@media(min-width:900px){
+#app{grid-template-columns:230px 1fr}
+nav{position:sticky;top:0;height:100vh;flex-direction:column;justify-content:flex-start;gap:6px;padding:20px 14px;border:0;border-right:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:18px}
+nav .brand .ic{width:40px;height:40px;border-radius:12px}
+nav a{flex-direction:row;gap:12px;font-size:15px;padding:13px 14px;border-radius:14px}
+main{padding:28px 36px 40px}
+.g2{grid-template-columns:1fr 1fr}.g21{grid-template-columns:1.1fr 1fr}.g12{grid-template-columns:2fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.map{aspect-ratio:auto;min-height:440px}
+}
+@media(max-width:700px){.sensor-panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sensor-panels{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <nav id="nav" aria-label="เมนูหลัก"></nav>
+ <main id="view" tabindex="-1"></main>
+</div>
+<div class="src" id="src"></div>
+
+<script>
+/* ============ CONFIG + API ============ */
+const CONFIG = { BASE_URL: 'https://embed-backend.duckdns.org', POLL_MS: 3000 };
+let API_KEY = '';
+try{ API_KEY = sessionStorage.getItem('bg_key') || ''; }catch(e){}
+
+async function getApiKey(){
+  if(API_KEY) return API_KEY;
+  const entered = window.prompt('ใส่ API key ของ Backend:');
+  if(!entered) throw new Error('ต้องใส่ API key ก่อนเชื่อมต่อ Backend');
+  API_KEY = entered.trim();
+  try{ sessionStorage.setItem('bg_key', API_KEY); }catch(e){}
+  return API_KEY;
+}
+async function http(path, options={}){
+  const key = await getApiKey();
+  const headers = {'x-api-key':key, ...(options.headers||{})};
+  if(options.body && !(options.body instanceof FormData)) headers['Content-Type']='application/json';
+  let res;
+  try{ res = await fetch(CONFIG.BASE_URL + path, {...options, headers}); }
+  catch(e){
+    $('#src').textContent = '✗ เชื่อมต่อ Backend ไม่ได้';
+    throw new Error('เชื่อมต่อ Backend ไม่ได้ (เซิร์ฟเวอร์ปิดอยู่ หรือ CORS/HTTPS บล็อก)');
+  }
+  $('#src').textContent = `${res.ok?'✓':'✗'} ${res.status} ${path}`;
+  const type = res.headers.get('content-type') || '';
+  const payload = type.includes('application/json') ? await res.json() : await res.text();
+  if(!res.ok){
+    if(res.status===401){ API_KEY=''; try{ sessionStorage.removeItem('bg_key'); }catch(e){} }
+    const detail = payload && typeof payload==='object' ? (payload.detail || JSON.stringify(payload)) : payload;
+    throw new Error(res.status===401 ? 'API key ไม่ถูกต้อง — รีเฟรชหน้าแล้วใส่ใหม่' : `HTTP ${res.status}: ${detail || res.statusText}`);
+  }
+  return payload;
+}
+/* ============ NETPIE (read directly from the browser) ============ */
+const NETPIE_URL = 'https://api.netpie.io/v2/device/shadow/data';
+const NETPIE_MESSAGE_URL = 'https://api.netpie.io/v2/device/message';
+const NETPIE_DEVICE_NAME = 'gateway01';
+let NP = {id:'',token:''}, npSkip = false, npCache = {t:0,rec:null}, HIST = [];
+try{ NP = JSON.parse(sessionStorage.getItem('bg_np')) || NP; }catch(e){}
+try{ HIST = JSON.parse(localStorage.getItem('bg_hist')) || []; }catch(e){ HIST = []; }
+
+function npReset(){ NP={id:'',token:''}; npSkip=false; npCache={t:0,rec:null}; try{ sessionStorage.removeItem('bg_np'); }catch(e){} }
+function getNetpieCreds(){
+  if(NP.id && NP.token) return NP;
+  if(npSkip) throw new Error('ยังไม่ได้ตั้งค่า NETPIE — กด "ตั้งค่า NETPIE" เพื่อใส่ Client ID และ Token');
+  const id = window.prompt('NETPIE Client ID:');
+  const token = id ? window.prompt('NETPIE Token:') : null;
+  if(!id || !token){ npSkip = true; throw new Error('ยังไม่ได้ตั้งค่า NETPIE — กด "ตั้งค่า NETPIE" เพื่อใส่ Client ID และ Token'); }
+  NP = {id:id.trim(), token:token.trim()};
+  try{ sessionStorage.setItem('bg_np', JSON.stringify(NP)); }catch(e){}
+  return NP;
+}
+function pushHistory(rec){
+  const last = HIST[HIST.length-1];
+
+  
+
+  HIST.push(rec);
+
+  if(HIST.length > 10000)
+    HIST = HIST.slice(-10000);
+
+  try{
+    localStorage.setItem('bg_hist', JSON.stringify(HIST));
+  }catch(e){}
+}
+async function fetchShadow(){
+  if(npCache.rec && Date.now()-npCache.t < 4000) return npCache.rec;
+  const c = getNetpieCreds();
+  let res;
+  try{ res = await fetch(NETPIE_URL, {headers:{Authorization:`Device ${c.id}:${c.token}`}}); }
+  catch(e){ throw new Error('เชื่อมต่อ NETPIE ไม่ได้ — เครือข่ายมีปัญหา หรือเบราว์เซอร์บล็อก (CORS)'); }
+  if(res.status===401 || res.status===403){ npReset(); npSkip=true; throw new Error('NETPIE Client ID/Token ไม่ถูกต้อง'); }
+  if(!res.ok) throw new Error('NETPIE ตอบกลับ HTTP ' + res.status);
+  const p = await res.json();
+  const data = p && typeof p.data==='object' && p.data ? p.data : (p||{});
+  const mod = Number(p.modified);
+  const modIso = mod ? new Date(mod > 1e11 ? mod : mod*1000).toISOString() : null;
+  const rec = {...data, device_id: p.deviceid || c.id, rev: p.rev ?? null, netpie_modified_at: modIso, recorded_at: modIso || new Date().toISOString()};
+  rec.sig = (p.rev!=null || modIso) ? `${p.rev}|${modIso}` : JSON.stringify(data);
+  npCache = {t:Date.now(), rec};
+  pushHistory(rec);
+  return rec;
+}
+const api = {
+  latest: async () => { try{ return {record: await fetchShadow(), error:null}; }catch(e){ return {record:null, error:e.message}; } },
+  history: async () => { const r = await api.latest(); return {records: HIST.slice().reverse(), error:r.error}; },
+  state: async () => { const r = await http('/api/state'); return r.state || r; },
+  updateState: async body => { const r = await http('/api/state',{method:'PATCH',body:JSON.stringify(body)}); return r.state || r; },
+  profiles: () => http('/api/profiles'),
+  sounds: () => http('/api/sounds'),
+  logs: async () => http('/api/logs?limit=50'),
+  uploadSound: (file, name, selectNow) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    if(name) fd.append('name', name);
+    fd.append('select_now', selectNow ? 'true' : 'false');
+    return http('/api/sounds', {method:'POST', body:fd});
+  },
+  finalize: id => http('/api/enroll/finalize'+(id?'?profile_id='+encodeURIComponent(id):''),{method:'POST'})
+  ,verifyBrowserAudio: (file, profileId, targetWord) => {
+    const fd = new FormData();
+    fd.append('file', file, 'browser-test.wav');
+    return (async () => {
+      const key = await getApiKey();
+      const res = await fetch(CONFIG.BASE_URL + `/api/audio?train=0&profile_id=${encodeURIComponent(profileId||'')}&target_word=${encodeURIComponent(targetWord||'')}&response_format=wav`, {
+        method:'POST', body:fd, headers:{'x-api-key':key}
+      });
+      if(!res.ok){
+        let detail = res.statusText;
+        try{ const body = await res.json(); detail = body.detail || body.message || JSON.stringify(body); }catch(e){}
+        throw new Error(`HTTP ${res.status}: ${detail}`);
+      }
+      return {blob: await res.blob(), verified:true};
+    })();
+  },
+  publishNetpieCommand: async command => {
+    const c = getNetpieCreds();
+    const topic = `bag/${NETPIE_DEVICE_NAME}/cmd`;
+    const res = await fetch(`${NETPIE_MESSAGE_URL}?topic=${encodeURIComponent(topic)}`, {
+      method:'PUT',
+      headers:{Authorization:`Device ${c.id}:${c.token}`, 'Content-Type':'text/plain'},
+      body:JSON.stringify(command)
+    });
+    if(!res.ok){
+      let detail=res.statusText;
+      try{ const body=await res.json(); detail=body.message||body.detail||JSON.stringify(body); }catch(e){}
+      throw new Error(`NETPIE command failed (${res.status}): ${detail}`);
+    }
+    return res;
+  },
+  publishNetpieSound: async (file='verified.wav') => {
+    return api.publishNetpieCommand({cmd:'sound', action:'play', file});
+  }
+};
+const asArray = x => Array.isArray(x) ? x : [];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const showVal = (v, suffix='') => v===null || v===undefined || v==='' ? '—' : `${esc(v)}${suffix}`;
+const timeText = v => v ? new Date(v).toLocaleString('th-TH') : '—';
+
+async function recordBrowserWav(seconds=5, onProgress=()=>{}){
+  if(!navigator.mediaDevices?.getUserMedia) throw new Error('เบราว์เซอร์นี้ไม่รองรับการใช้ไมโครโฟน');
+  const stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
+  const audio = new AudioContext();
+  const source = audio.createMediaStreamSource(stream);
+  const processor = audio.createScriptProcessor(4096, 1, 1);
+  const chunks = [];
+  processor.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  source.connect(processor); processor.connect(audio.destination);
+  const started = Date.now();
+  await new Promise(resolve => {
+    const tick = () => {
+      const elapsed = (Date.now()-started)/1000;
+      onProgress(Math.min(1, elapsed/seconds));
+      if(elapsed >= seconds) resolve(); else setTimeout(tick, 100);
+    };
+    tick();
+  });
+  processor.disconnect(); source.disconnect(); stream.getTracks().forEach(t=>t.stop()); await audio.close();
+  const pcm = new Float32Array(chunks.reduce((n,c)=>n+c.length,0));
+  let offset=0; chunks.forEach(c=>{pcm.set(c,offset);offset+=c.length;});
+  const outRate=16000, outLen=Math.max(1,Math.round(pcm.length*outRate/audio.sampleRate));
+  const wav = new ArrayBuffer(44+outLen*2), view = new DataView(wav);
+  const text = (pos,s) => [...s].forEach((c,i)=>view.setUint8(pos+i,c.charCodeAt(0)));
+  text(0,'RIFF'); view.setUint32(4,36+outLen*2,true); text(8,'WAVE'); text(12,'fmt ');
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+  view.setUint32(24,outRate,true); view.setUint32(28,outRate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+  text(36,'data'); view.setUint32(40,outLen*2,true);
+  for(let i=0;i<outLen;i++){
+    const sample=pcm[Math.min(pcm.length-1,Math.floor(i*pcm.length/outLen))];
+    view.setInt16(44+i*2,Math.max(-1,Math.min(1,sample))*0x7fff,true);
+  }
+  return new Blob([wav],{type:'audio/wav'});
+}
+
+async function startManualBrowserWav(onProgress=()=>{}){
+  if(!navigator.mediaDevices?.getUserMedia) throw new Error('เบราว์เซอร์นี้ไม่รองรับการใช้ไมโครโฟน');
+  const stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}});
+  const audio = new AudioContext();
+  const source = audio.createMediaStreamSource(stream);
+  const processor = audio.createScriptProcessor(4096, 1, 1);
+  const chunks = [];
+  const sourceRate = audio.sampleRate;
+  processor.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  source.connect(processor); processor.connect(audio.destination);
+  const started = Date.now();
+  const timer = setInterval(() => onProgress((Date.now()-started)/1000), 100);
+  let stopped = false;
+  return {stop: async () => {
+    if(stopped) return null;
+    stopped = true; clearInterval(timer); processor.disconnect(); source.disconnect();
+    stream.getTracks().forEach(t=>t.stop()); await audio.close();
+    const pcm = new Float32Array(chunks.reduce((n,c)=>n+c.length,0));
+    let offset=0; chunks.forEach(c=>{pcm.set(c,offset);offset+=c.length;});
+    const outRate=16000, outLen=Math.max(1,Math.round(pcm.length*outRate/sourceRate));
+    const wav = new ArrayBuffer(44+outLen*2), view = new DataView(wav);
+    const text = (pos,s) => [...s].forEach((c,i)=>view.setUint8(pos+i,c.charCodeAt(0)));
+    text(0,'RIFF'); view.setUint32(4,36+outLen*2,true); text(8,'WAVE'); text(12,'fmt ');
+    view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+    view.setUint32(24,outRate,true); view.setUint32(28,outRate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true);
+    text(36,'data'); view.setUint32(40,outLen*2,true);
+    for(let i=0;i<outLen;i++){
+      const sample=pcm[Math.min(pcm.length-1,Math.floor(i*pcm.length/outLen))] || 0;
+      view.setInt16(44+i*2,Math.max(-1,Math.min(1,sample))*0x7fff,true);
+    }
+    return new Blob([wav],{type:'audio/wav'});
+  }};
+}
+
+async function getAlertRows(){
+  const logs = await api.logs();
+  return asArray(logs.logs).map((x,i)=>({
+    id:x.log_id ?? `audio-${i}`,
+    title:x.mode==='enroll' ? (x.enrolled?'ลงทะเบียนเสียงสำเร็จ':'กำลังเก็บเสียงลงทะเบียน') : (x.verified?'ยืนยันเสียงสำเร็จ':'ไม่ผ่านการยืนยันเสียง'),
+    desc:x.extracted_text ? `ตรวจพบคำพูด: ${x.extracted_text}` : `โหมด ${x.mode||'เสียง'}`,
+    time:x.created_at || x.timestamp || '', sensor:x.mode==='enroll'?'VOICE_ENROLL':'VOICE_VERIFY',
+    severity:x.mode==='verify' && !x.verified ? 'high':'normal'
+  })).sort((a,b)=>String(b.time).localeCompare(String(a.time)));
+}
+
+/* ============ UI HELPERS ============ */
+const P = {
+ shield:'<path d="M12 3l7 2.5V11c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V5.5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',
+ spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ chart:'<path d="M4 4v16h16"/><path d="M7 15l4-4 3 2 5-6"/>',
+ bag:'<rect x="6" y="8" width="12" height="13" rx="3"/><path d="M9 8V5a3 3 0 016 0v3M9 13h6"/>'
+};
+const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const TABS = [['status','สถานะ','shield'],['alerts','แจ้งเตือน','bell'],['map','แผนที่','pin'],['sensors','เซนเซอร์','chart'],['sounds','เสียง','spk']];
+const HEAD = {
+  status:['BAGGUARD / FastAPI Backend','กระเป๋าของฉัน','bag'], alerts:['ประวัติเสียงจาก Backend','การแจ้งเตือน','bell'],
+  map:['GPS ล่าสุดจาก NETPIE','ตำแหน่งกระเป๋า','pin'], sensors:['ข้อมูลจาก NETPIE Shadow','ข้อมูลเซนเซอร์','chart'],
+  sounds:['เลือกเสียงสำหรับอุปกรณ์ของคุณ','เสียงเตือน','spk'], detail:['ประวัติเสียงจาก Backend','รายละเอียดเหตุการณ์','bell']
+};
+const head = k => `<header><div><small>${HEAD[k][0]}</small><h1>${HEAD[k][1]}</h1></div><div class="ic">${ico(HEAD[k][2])}</div></header>`;
+const errBox = e => `<div class="toast" role="alert">${esc(e.message||e)}</div>`;
+let state = {}, timer = null, browserRecordingActive = false, pendingAlertAction = null;
+
+function drawNav(cur){
+  $('#nav').innerHTML = `<div class="brand"><div class="ic">${ico('bag')}</div>BAGGUARD</div>` +
+    TABS.map(([k,l,i]) => `<a href="#${k}" class="${cur===k?'on':''}" ${cur===k?'aria-current="page"':''}>${ico(i)}<span>${l}</span></a>`).join('');
+}
+const fail = (e,b) => { view.insertAdjacentHTML('afterbegin',errBox(e)); if(b) b.disabled=false; };
+
+/* ============ SCREENS ============ */
+async function sStatus(){
+  const [s, profiles, latest] = await Promise.all([api.state(),api.profiles(),api.latest()]);
+  const d = latest.record || {};
+  const ageSec = d.recorded_at ? (Date.now()-new Date(d.recorded_at).getTime())/1000 : Infinity;
+  const online = d.sensor_connected!==false && ageSec < 120;
+  const gatewayOnline = ageSec < 120;
+  const alertKeys = ['gps','ultrasonic','light','gyro'];
+  const alertKnown = alertKeys.every(k => typeof d[`alert_enabled_${k}`] === 'boolean');
+  const allAlertsOn = alertKnown && alertKeys.every(k => d[`alert_enabled_${k}`]);
+  const allAlertsOff = alertKnown && alertKeys.every(k => !d[`alert_enabled_${k}`]);
+  if(pendingAlertAction && alertKnown && (pendingAlertAction.action==='on' ? allAlertsOn : allAlertsOff)) pendingAlertAction=null;
+  const alertTimedOut = pendingAlertAction && Date.now()-pendingAlertAction.sentAt > 15000;
+  if(alertTimedOut) pendingAlertAction=null;
+  const statusText = d.sensor_connected===false ? 'เซนเซอร์ไม่เชื่อมต่อ' : online ? 'ออนไลน์' : (d.recorded_at ? 'ข้อมูลเก่า' : 'ไม่มีข้อมูล');
+  const train = Number(s.train)===1;
+  const list = asArray(profiles.profiles);
+  const selected = list.find(p=>p.id===s.selected_profile_id);
+  const hero = `<div class="hero ${train?'wait':''}"><div class="row">${ico('shield')}<span class="tag">${train?'ENROLLMENT':'VERIFICATION'}</span></div>
+    <h2>${train?'กำลังลงทะเบียนเสียง':'พร้อมตรวจสอบเสียง'}</h2>
+    <p>${train?'ระบบกำลังเก็บตัวอย่างเสียงเพื่อสร้างโปรไฟล์':'ระบบตรวจสอบเสียงผู้พูดและคำที่กำหนด'}</p>
+    <button class="btn ${train?'mint':'teal'}" id="mode" data-to="${train?0:1}">${train?'เปลี่ยนเป็นโหมดตรวจสอบ':'เปลี่ยนเป็นโหมดลงทะเบียน'}</button>
+    <small>จำนวนคลิปที่เก็บแล้ว ${showVal(s.pending_clips_count)} / ${showVal(s.target_clips)}</small></div>`;
+  view.innerHTML = head('status') + `<div class="grid g21">
+   <div class="grid" style="align-content:start">
+    <div class="card row"><div class="row" style="gap:12px"><div class="ic">${ico('bag')}</div><div><b>BAGGUARD Backend</b><div class="mut">อัปเดตล่าสุด ${new Date().toLocaleTimeString('th-TH')}</div></div></div>
+      <span class="pill"><i class="dot"></i>เชื่อมต่อแล้ว</span></div>
+    ${hero}
+   </div>
+   <div class="grid" style="align-content:start">
+    <div class="card"><div class="row"><h2>สภาพอุปกรณ์ล่าสุด</h2><span class="pill ${online?'':'amb'}"><i class="dot"></i>${statusText}</span></div>
+      ${latest.error?`<div class="toast">${esc(latest.error)}</div>`:`<div class="mets"><div class="met"><span class="mut">แสง</span><b>${showVal(d.light_percent,'%')}</b></div><div class="met"><span class="mut">ระยะเฉลี่ย</span><b>${showVal(d.distance_avg_cm,' cm')}</b></div><div class="met"><span class="mut">การสั่น</span><b>${showVal(d.vibration_count)}</b></div></div>
+      <p class="mut" style="margin-top:10px">${d.gps_fix?'GPS พบตำแหน่ง':'ยังไม่มี GPS fix'} • ${showVal(d.record_state)} • ${esc(d.device_id||'')} • ${timeText(d.recorded_at)}</p>`}
+      <button class="linkbtn" data-np-setup style="margin-top:8px">ตั้งค่า NETPIE</button></div>
+    <div class="card"><h2>เงื่อนไขแจ้งเตือนของ Gateway</h2>
+      <p class="mut">GPS • ระยะทาง • แสง • Gyro</p>
+      <p style="margin-top:8px">${!alertKnown?'ยังไม่ทราบสถานะเงื่อนไข':allAlertsOn?'เปิดทุกเงื่อนไข':allAlertsOff?'ปิดทุกเงื่อนไข':'เปิดบางเงื่อนไข'}</p>
+      <button class="btn ${allAlertsOn?'mint':'teal'}" id="allAlerts" data-action="${allAlertsOn?'off':'on'}" ${!gatewayOnline||!alertKnown||pendingAlertAction?'disabled':''}>${pendingAlertAction?'กำลังรอ Gateway ยืนยัน...':allAlertsOn?'ปิดทุกเงื่อนไข':'เปิดทุกเงื่อนไข'}</button>
+      <div class="mut" role="status">${alertTimedOut?'ยังไม่พบสถานะใหม่จาก Gateway โปรดลองอีกครั้ง':!gatewayOnline?'Gateway ยังไม่ออนไลน์':!alertKnown?'รอข้อมูลสถานะจาก Gateway':pendingAlertAction?'ส่งคำสั่งแล้ว กำลังรอสถานะล่าสุดจาก Gateway':''}</div>
+    </div>
+    <div class="card"><b>โปรไฟล์เสียง</b>
+      <div class="mut" style="margin:6px 0 8px">เลือกโปรไฟล์ที่ Backend บันทึกไว้สำหรับตรวจสอบเสียง</div>
+      <select id="profileChoice" class="field">
+        <option value="">ยังไม่เลือกโปรไฟล์</option>${list.map(p=>`<option value="${esc(p.id)}" ${p.id===s.selected_profile_id?'selected':''}>${esc(p.name)} (${esc(p.id)})</option>`).join('')}
+      </select>
+      <button class="btn teal" id="saveProfile" style="margin:10px 0 0">บันทึกโปรไฟล์ที่เลือก</button>
+      <div class="mut" style="margin-top:8px">${selected?`${esc(selected.clips_averaged||0)} clips averaged`:'โปรดลงทะเบียนเสียงและกด finalize เพื่อสร้างโปรไฟล์'}</div>
+      ${train && Number(s.pending_clips_count)>0?'<button class="btn mint" id="finalizeEnroll" style="margin:10px 0 0">Finalize โปรไฟล์เสียง</button>':''}
+      <label class="mut" for="targetWord" style="display:block;margin-top:14px">คำที่ต้องการให้ระบบตรวจสอบ</label>
+      <input id="targetWord" class="field" value="${esc(s.target_word||'')}" style="margin-top:5px" />
+      <button class="btn" id="saveTarget" style="background:var(--mint-s);color:var(--teal);margin:8px 0 0">บันทึกคำที่ต้องการตรวจสอบ</button>
+      <button class="btn teal" id="recordTest" style="margin-top:14px">🎙️ อัดเสียงทดสอบ 5 วินาที</button>
+      <div class="mut" id="recordStatus">ใช้ไมโครโฟนของคอมพิวเตอร์เพื่อทดสอบแทน ESP32</div>
+    </div>
+    <div class="card"><h2>ผลตรวจสอบล่าสุด</h2><p>${s.last_result ? (s.last_result.verified?'ผ่านการยืนยัน':'ไม่ผ่านการยืนยัน') : 'ยังไม่มีผลตรวจสอบ'}</p><div class="mut">${s.last_result?.extracted_text?esc(s.last_result.extracted_text):'เมื่อมีการส่งเสียงเข้าระบบ ผลจะปรากฏที่นี่'}</div></div>
+   </div></div>`;
+  const act = (sel, fn) => { const el=$(sel); if(el) el.onclick = async e => { const b=e.currentTarget; b.disabled=true; try{ await fn(b); route(); }catch(x){ fail(x,b); } }; };
+  act('#mode', b => api.updateState({train:Number(b.dataset.to)}));
+  const allAlertsButton = $('#allAlerts');
+  if(allAlertsButton) allAlertsButton.onclick = async () => {
+    const action = allAlertsButton.dataset.action;
+    allAlertsButton.disabled = true;
+    try{
+      await api.publishNetpieCommand({cmd:'alert', action, value:'all'});
+      pendingAlertAction = {action, sentAt:Date.now()};
+      npCache = {t:0, rec:null};
+      route();
+    }catch(e){ fail(e, allAlertsButton); }
+  };
+  act('#saveProfile', () => api.updateState({selected_profile_id:$('#profileChoice').value||null}));
+  act('#saveTarget', () => api.updateState({target_word:$('#targetWord').value}));
+  act('#finalizeEnroll', () => api.finalize(s.enroll_profile_id));
+  const recordButton = $('#recordTest');
+  if(recordButton) recordButton.onclick = async () => {
+    const status = $('#recordStatus');
+    if(recordButton._browserRecorder){
+      try{
+        status.textContent = 'กำลังหยุดและเตรียมเสียง...';
+        const recorder = recordButton._browserRecorder;
+        recordButton._browserRecorder = null;
+        browserRecordingActive = false;
+        const wav = await recorder.stop();
+        recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+        status.textContent = 'กำลังส่งเสียงให้ Backend ตรวจสอบ...';
+        await api.verifyBrowserAudio(wav, recordButton._profileId, recordButton._targetWord);
+        status.textContent = 'ผ่านการตรวจสอบ — กำลังส่งคำสั่งให้ ESP32 เล่นเสียง';
+        await api.publishNetpieSound('verified.wav');
+        status.textContent = 'ส่งคำสั่งให้ ESP32 เล่นเสียงแล้ว';
+      }catch(e){
+        status.textContent = e.message || String(e);
+        if(String(e.message||'').includes('HTTP 403')) status.textContent += ' — นี่คือ unauthorized และควรมีแจ้งเตือนใน Discord';
+        recordButton._browserRecorder = null;
+        browserRecordingActive = false;
+        recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+      }
+      return;
+    }
+    try{
+      const profileId = $('#profileChoice').value || s.selected_profile_id;
+      if(!profileId) throw new Error('กรุณาเลือกโปรไฟล์เสียงก่อน');
+      const targetWord = $('#targetWord').value.trim();
+      status.textContent = 'กำลังขอสิทธิ์ใช้ไมโครโฟน...';
+      recordButton._profileId = profileId;
+      recordButton._targetWord = targetWord;
+      recordButton._browserRecorder = await startManualBrowserWav(seconds => { status.textContent = `กำลังบันทึกเสียง ${Math.floor(seconds)} วินาที — กดปุ่มเดิมเพื่อหยุด`; });
+      browserRecordingActive = true;
+      recordButton.textContent = '⏹️ หยุดและตรวจสอบเสียง';
+      status.textContent = 'กำลังอัดเสียง — กดปุ่มเดิมเพื่อหยุด';
+    }catch(e){
+      status.textContent = e.message || String(e);
+      recordButton._browserRecorder = null;
+      browserRecordingActive = false;
+      recordButton.textContent = '🎙️ เริ่มอัดเสียงทดสอบ';
+    }
+  };
+}
+
+function alertList(al, selId, link){
+  return `<div class="card"><div class="row"><b>ประวัติจาก Backend</b><span class="pill">${al.length} รายการ</span></div>
+   <h2 style="margin-top:14px">เหตุการณ์ล่าสุด</h2>` +
+   (al.length ? al.map(a => `<a class="item ${a.id==selId?'sel':''} ${a.severity==='high'?'red':''}" href="#${link}/${encodeURIComponent(a.id)}" style="text-decoration:none;color:inherit"><span class="radio"></span><span class="t"><b>${esc(a.title)}</b><span class="mut">${esc(a.sensor)} • ${esc(a.desc)}</span></span><span class="mut">${timeText(a.time)}</span></a>`).join('') : '<p class="mut">ยังไม่มีเหตุการณ์ — ลองส่งเสียงจากอุปกรณ์เข้ามาที่ Backend (ประวัติจะหายเมื่อรีสตาร์ท Backend)</p>') + `</div>`;
+}
+async function sAlerts(id){
+  const al=await getAlertRows(); const a=al.find(x=>String(x.id)===String(id))||al[0];
+  view.innerHTML=head('alerts')+(a?`<div class="grid g2"><div>${alertList(al,a.id,'alerts')}</div><div class="grid" style="align-content:start"><div class="card"><span class="pill ${a.severity==='high'?'red':''}">${a.severity==='high'?'ไม่ผ่าน / สำคัญ':'บันทึกเหตุการณ์'}</span><h2 style="margin-top:12px">${esc(a.title)}</h2><p>${esc(a.desc)}</p><p class="mut" style="margin-top:10px">${timeText(a.time)} • ${esc(a.sensor)}</p></div></div></div>`:alertList(al,null,'alerts'));
+}
+async function sDetail(id){
+  const al=await getAlertRows(); const a=al.find(x=>String(x.id)===String(id))||al[0];
+  if(!a){view.innerHTML=head('detail')+'<div class="card">ไม่พบเหตุการณ์</div>';return;}
+  view.innerHTML=head('detail')+`<div class="grid g2"><div>${alertList(al,a.id,'alert')}</div><div class="grid" style="align-content:start"><a class="link" href="#alerts">← กลับไปการแจ้งเตือน</a><div class="card"><span class="pill ${a.severity==='high'?'red':''}">${esc(a.sensor)}</span><h2 style="margin-top:12px">${esc(a.title)}</h2><p>${esc(a.desc)}</p><p class="mut" style="margin-top:10px">${timeText(a.time)}</p><div class="note gray">ข้อมูลนี้มาจากประวัติเสียงที่ Backend บันทึกไว้</div></div></div></div>`;
+}
+
+async function sMap(){
+  const latest=await api.latest(); const l=latest.record||{};
+  const hasGps=Number.isFinite(Number(l.gps_lat))&&Number.isFinite(Number(l.gps_lon))&&l.gps_lat!=null&&l.gps_lon!=null&&l.gps_fix!==false;
+  const lat=Number(l.gps_lat), lng=Number(l.gps_lon);
+  view.innerHTML=head('map')+`${latest.error?`<div class="toast">${esc(latest.error)} <button class="linkbtn" data-np-setup>ตั้งค่า NETPIE</button></div>`:''}<div class="grid g12"><div class="card"><div class="row" style="margin-bottom:10px"><span class="pill ${hasGps?'':'amb'}"><i class="dot"></i>${hasGps?'GPS fix':'ยังไม่มี GPS fix'}</span><span class="mut">${timeText(l.recorded_at)}</span></div>
+   <div class="map" style="display:grid;place-items:center"><div style="text-align:center;padding:20px"><div class="ic" style="margin:0 auto 12px">${ico('pin')}</div><b>${hasGps?'ได้รับพิกัด GPS แล้ว':'ไม่มีพิกัด GPS ในข้อมูลล่าสุด'}</b><p class="mut" style="margin-top:6px">${hasGps?`${lat.toFixed(6)}, ${lng.toFixed(6)}`:'รอข้อมูลจาก NETPIE Shadow'}</p>${hasGps?`<a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${lat},${lng}">เปิดพิกัดใน Google Maps →</a>`:''}</div></div></div>
+   <div class="grid" style="align-content:start"><div class="card"><h2>ตำแหน่งล่าสุด</h2><p style="color:var(--teal);font-weight:600">${hasGps?`${lat.toFixed(6)}° , ${lng.toFixed(6)}°`:'—'}</p><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><p class="mut">อุปกรณ์: ${showVal(l.device_id)}</p><p class="mut">GPS fix: ${showVal(l.gps_fix)}</p><p class="mut">ความสูง: ${showVal(l.gps_alt_m,' m')}</p><p class="mut">ความเร็ว: ${showVal(l.gps_speed_kmh,' km/h')}</p><p class="mut">บันทึกเมื่อ: ${timeText(l.recorded_at)}</p></div></div></div>`;
+}
+function chart(vals, color, max, unit, ev, t0, t1){
+  const W=300,H=110,pad=26,n=Math.max(vals.length,2); if(vals.length<2) vals=[0,0];
+  const pts = vals.map((v,i)=>`${pad+i*(W-pad-4)/(n-1)},${H-14-Math.min(v/max,1)*(H-30)}`).join(' ');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟ ${unit}"><g stroke="#e3ecec"><line x1="${pad}" x2="${W}" y1="${H-14}" y2="${H-14}"/><line x1="${pad}" x2="${W}" y1="${(H-14)/2+8}" y2="${(H-14)/2+8}"/><line x1="${pad}" x2="${W}" y1="16" y2="16"/></g>
+  <text x="0" y="20" font-size="9" fill="#5f747a">${max} ${unit}</text><text x="10" y="${H-11}" font-size="9" fill="#5f747a">0</text>
+  <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/><text x="${pad}" y="${H}" font-size="9" fill="#5f747a">${t0}</text><text x="${W-4}" y="${H}" text-anchor="end" font-size="9" fill="#5f747a">${t1}</text></svg></div>
+  <span class="pill" style="background:${color}22;color:${color==='#b57a2c'?'#8a5a1c':color};margin-top:8px">${ev}</span>`;
+}
+async function sSensors(){
+  const h=await api.history(); const newest=asArray(h.records); const records=newest.slice().reverse();
+  const vals=key=>records.map(r=>r[key]).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))).map(Number);
+  const firstNumber=(...values)=>values.find(v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)));
+  const gyroAxis=(r,axis)=>firstNumber(r[`gyro_${axis}`],r[`Gyro_${axis}`],r[`gyro${axis.toUpperCase()}`],r[`Gyro${axis.toUpperCase()}`]);
+  const gyroPeakValue=r=>firstNumber(r.gyro_peak,r.Gyro_peak,r.gyro_peak_dps,r.GyroPeak);
+  const hm=v=>v?new Date(v).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'';
+  const t0=hm((records[0]||{}).recorded_at), t1=hm((records[records.length-1]||{}).recorded_at);
+  const defs=[
+    ['แสง','NETPIE',vals('light_percent'),'#00826f',100,'%'],
+    ['ระยะเฉลี่ย','HC-SR04',vals('distance_avg_cm'),'#5b6ea6',200,'cm'],
+    ['การสั่น','MPU / Vibration',vals('vibration_count'),'#b57a2c',Math.max(10,...vals('vibration_count')),'ครั้ง']
+  ];
+  const latest=newest[0]||{};
+  const gyroX=gyroAxis(latest,'x'), gyroY=gyroAxis(latest,'y'), gyroZ=gyroAxis(latest,'z');
+  const gyroPeak=gyroPeakValue(latest);
+  view.innerHTML=head('sensors')+`${h.error?`<div class="toast">${esc(h.error)} <button class="linkbtn" data-np-setup>ตั้งค่า NETPIE</button></div>`:''}<div class="row" style="margin-bottom:14px"><div><span class="pill" style="background:var(--ink);color:#fff">${records.length} records</span> <span class="mut">เก็บจาก NETPIE ในเบราว์เซอร์นี้</span></div><span class="mut">${timeText(latest.recorded_at)}</span></div>
+   <div class="sensor-panels"><div class="sensor-panel"><h2>Gyro X</h2><div class="sensor-value">${showVal(gyroX)}</div><div class="mut">แกน X จาก NETPIE</div></div><div class="sensor-panel"><h2>Gyro Y</h2><div class="sensor-value">${showVal(gyroY)}</div><div class="mut">แกน Y จาก NETPIE</div></div><div class="sensor-panel"><h2>Gyro Z</h2><div class="sensor-value">${showVal(gyroZ)}</div><div class="mut">แกน Z จาก NETPIE</div></div><div class="sensor-panel"><h2>Gyro peak</h2><div class="sensor-value">${showVal(gyroPeak)}</div><div class="mut">ค่าสูงสุดล่าสุดจาก NETPIE</div></div></div>
+   <div class="grid g3">${defs.map(f=>`<div class="card"><div class="row"><div><b>${f[0]}</b><div class="mut">${f[1]}</div></div><b style="font-size:24px;color:${f[3]}">${showVal(f[2].length?f[2][f[2].length-1]:null,' '+f[5])}</b></div>${chart(f[2],f[3],Math.max(f[4],1),f[5],f[2].length?`${f[2].length} จุดข้อมูล`:'ไม่มีข้อมูล',t0,t1)}</div>`).join('')}</div>
+   <div class="card tw" style="margin-top:14px"><table><thead><tr><th>เวลา</th><th>แสง (%)</th><th>ระยะเฉลี่ย (cm)</th><th>Vibration</th><th>Gyro X</th><th>Gyro Y</th><th>Gyro Z</th><th>Gyro peak</th></tr></thead><tbody>${newest.map(r=>`<tr><td>${timeText(r.recorded_at)}</td><td>${showVal(r.light_percent)}</td><td>${showVal(r.distance_avg_cm)}</td><td>${showVal(r.vibration_count)}</td><td>${showVal(gyroAxis(r,'x'))}</td><td>${showVal(gyroAxis(r,'y'))}</td><td>${showVal(gyroAxis(r,'z'))}</td><td>${showVal(gyroPeakValue(r))}</td></tr>`).join('')}</tbody></table></div>
+   ${records.length?'':'<div class="note">ยังไม่มีข้อมูล — ประวัติจะเริ่มสะสมเมื่อเปิดหน้านี้และ NETPIE มีข้อมูลใหม่</div>'}`;
+}
+
+async function sSounds(){
+  const [d,s]=await Promise.all([api.sounds(),api.state()]);
+  const options=asArray(d.sounds);
+  if(state.sel==null) state.sel=s.selected_sound_id;
+  const cur=options.find(o=>o.id===state.sel)||options.find(o=>o.id===s.selected_sound_id)||options[0];
+  if(!cur){view.innerHTML=head('sounds')+'<div class="card">ยังไม่มีเสียงใน Backend</div>';return;}
+  view.innerHTML=head('sounds')+`<div class="grid g2"><div class="card"><h2>เลือกเสียงเตือน</h2>${options.map(o=>`<button class="item ${o.id===state.sel?'sel':''}" data-id="${esc(o.id)}" role="radio" aria-checked="${o.id===state.sel}"><span class="radio"></span><span class="t"><b>${esc(o.name)}</b><span class="mut">${esc(o.filename||o.id+'.wav')} • ${showVal(o.bytes,' bytes')}</span></span></button>`).join('')}</div>
+   <div class="grid" style="align-content:start"><div class="hero"><div class="row"><span style="opacity:.8">เสียงที่เลือก</span>${ico('spk')}</div><h2>${esc(cur.name)}</h2><p style="font-size:13px">ไฟล์ ${esc(cur.filename||cur.id+'.wav')}</p></div>
+   <div class="card"><b style="color:var(--teal)">เลือกไว้: ${esc(cur.name)}</b><button class="btn teal" id="save" style="width:auto;padding:13px 28px;margin:12px 0 0">บันทึกเสียงที่เลือก</button></div>
+   <div class="card"><h2>เพิ่มไฟล์เสียง (.wav)</h2>
+     <label class="mut" for="wavFile" style="display:block">เลือกไฟล์ WAV (ไม่เกิน 5 MB)</label>
+     <input id="wavFile" class="field" type="file" accept=".wav,audio/wav,audio/x-wav" style="margin-top:5px">
+     <label class="mut" for="wavName" style="display:block;margin-top:12px">ชื่อที่แสดง (ไม่บังคับ)</label>
+     <input id="wavName" class="field" placeholder="เช่น เสียงเตือนใหม่" style="margin-top:5px">
+     <label class="row" style="justify-content:flex-start;margin-top:12px"><input id="wavSelect" type="checkbox" checked> <span>ใช้เสียงนี้ทันทีหลังอัปโหลด</span></label>
+     <button class="btn mint" id="upload" style="margin:12px 0 0">อัปโหลดเสียง</button>
+     <div class="mut" style="margin-top:8px">Backend จะแปลงเป็น 16 kHz / 16-bit / mono ให้เหมาะกับ ESP32 โดยอัตโนมัติ</div></div>
+   <div class="note gray" style="margin:0">การเลือกเสียงจะบันทึกผ่าน PATCH /api/state ด้วย selected_sound_id</div></div></div>`;
+  view.querySelectorAll('.item').forEach(b=>b.onclick=()=>{state.sel=b.dataset.id;sSounds();});
+  $('#save').onclick=saveSound;
+  $('#upload').onclick=uploadSound;
+}
+async function uploadSound(){
+  const b=$('#upload'), f=$('#wavFile').files[0];
+  if(!f){ fail(new Error('กรุณาเลือกไฟล์ .wav ก่อน')); return; }
+  if(!/\.wav$/i.test(f.name)){ fail(new Error('รองรับเฉพาะไฟล์ .wav')); return; }
+  if(f.size > 5*1024*1024){ fail(new Error('ไฟล์ใหญ่เกิน 5 MB')); return; }
+  b.disabled=true; b.textContent='กำลังอัปโหลด...';
+  try{
+    const r = await api.uploadSound(f, $('#wavName').value.trim(), $('#wavSelect').checked);
+    state.sel = null;
+    await sSounds();
+    view.insertAdjacentHTML('afterbegin',`<div class="note" style="margin:0 0 14px">อัปโหลด "${esc(r.sound?.name||f.name)}" สำเร็จ</div>`);
+  }catch(e){ fail(e,b); b.textContent='อัปโหลดเสียง'; }
+}
+async function saveSound(){
+  const b=$('#save'); if(b)b.disabled=true;
+  try{
+    await api.updateState({selected_sound_id:state.sel});
+    state.sel=null; await sSounds();
+    view.insertAdjacentHTML('afterbegin','<div class="note" style="margin:0 0 14px">บันทึกเสียงที่เลือกใน Backend สำเร็จ</div>');
+  }catch(e){ fail(e,b); }
+}
+
+/* ============ ROUTER + POLLING ============ */
+async function route(){
+  clearTimeout(timer);
+  const [k, id] = (location.hash.slice(1) || 'status').split('/');
+  drawNav(k === 'alert' ? 'alerts' : k);
+  try{
+    await ({status:sStatus, alerts:()=>sAlerts(id), alert:()=>sDetail(id), map:sMap, sensors:sSensors, sounds:sSounds}[k] || sStatus)();
+  }catch(e){ view.innerHTML = errBox(e); }
+  if(['status','alerts','alert','map','sensors'].includes(k)) timer = setTimeout(poll, CONFIG.POLL_MS);
+}
+function poll(){
+  if(browserRecordingActive){ timer = setTimeout(poll, CONFIG.POLL_MS); return; }
+  const a = document.activeElement;
+  if(a && ['INPUT','SELECT'].includes(a.tagName)) timer = setTimeout(poll, CONFIG.POLL_MS); // don't wipe what the user is typing
+  else route();
+}
+document.addEventListener('click', e => { if(e.target.closest('[data-np-setup]')){ npReset(); route(); } });
+window.addEventListener('hashchange', () => { view.innerHTML = '<div class="sk"></div>'; route(); });
+route();
+</script>
+</body>
+</html>

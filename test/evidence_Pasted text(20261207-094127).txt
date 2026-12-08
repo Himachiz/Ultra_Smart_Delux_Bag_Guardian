@@ -1,0 +1,2114 @@
+
+=== Sensor Node v3 started: ID=1 ===
+IMU: calibrating gyro, keep the board still...
+IMU: ready
+
+--- batch #1965213697 --- node=1 uptime_ms=12254
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.27 -0.22 g | gyro -0.3 -0.6 -0.1 deg/s | peak 2.09 g
+Ultrasonic : min 20.1 cm, avg 21.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=1
+
+--- batch #1965213698 --- node=1 uptime_ms=13254
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.40 -0.24 -0.22 g | gyro -1.0 -0.3 -2.6 deg/s | peak 2.21 g
+Ultrasonic : min 20.1 cm, avg 25.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=2
+
+--- batch #1965213699 --- node=1 uptime_ms=14254
+GPS        : no data (check wiring RX=27 TX=26, power)
+[E4] RETRY seq=1965213697 attempt=3
+IMU        : accel 1.43 -0.25 -0.22 g | gyro 0.2 0.2 1.3 deg/s | peak 2.06 g
+Ultrasonic : min 20.7 cm, avg 22.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=4
+
+--- batch #1965213700 --- node=1 uptime_ms=15256
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.25 -0.22 g | gyro 0.3 0.0 0.1 deg/s | peak 1.94 g
+Ultrasonic : min 19.7 cm, avg 29.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=5
+
+--- batch #1965213701 --- node=1 uptime_ms=16256
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.25 -0.22 g | gyro -0.0 0.0 -0.2 deg/s | peak 1.96 g
+Ultrasonic : min 19.7 cm, avg 23.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=6
+
+--- batch #1965213702 --- node=1 uptime_ms=17256
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.25 -0.22 g | gyro 0.0 0.1 0.1 deg/s | peak 2.01 g
+[E4] RETRY seq=1965213697 attempt=7
+Ultrasonic : min 19.7 cm, avg 24.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=8
+
+--- batch #1965213703 --- node=1 uptime_ms=18258
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.26 -0.22 g | gyro 0.8 0.4 1.2 deg/s | peak 1.71 g
+Ultrasonic : min 20.1 cm, avg 20.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=9
+
+--- batch #1965213704 --- node=1 uptime_ms=19258
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.2 0.1 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 18.8 cm, avg 20.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=10
+
+--- batch #1965213705 --- node=1 uptime_ms=20258
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 0.0 deg/s | peak 1.50 g
+[E4] RETRY seq=1965213697 attempt=11
+Ultrasonic : min 20.1 cm, avg 25.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=12
+
+--- batch #1965213706 --- node=1 uptime_ms=21260
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 0.0 deg/s | peak 1.53 g
+Ultrasonic : min 23.5 cm, avg 24.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=13
+
+--- batch #1965213707 --- node=1 uptime_ms=22262
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.2 0.7 -0.1 deg/s | peak 1.51 g
+Ultrasonic : min 23.5 cm, avg 24.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=14
+
+--- batch #1965213708 --- node=1 uptime_ms=23264
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 -0.1 0.1 deg/s | peak 1.55 g
+[E4] RETRY seq=1965213697 attempt=15
+Ultrasonic : min 23.5 cm, avg 25.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=16
+
+--- batch #1965213709 --- node=1 uptime_ms=24269
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.20 g | gyro -0.0 -0.2 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 24.4 cm, avg 26.9 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=17
+
+--- batch #1965213710 --- node=1 uptime_ms=25270
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.21 g | gyro 0.2 -0.1 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 4.3 cm, avg 20.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=18
+[E4] RETRY seq=1965213697 attempt=19
+
+--- batch #1965213711 --- node=1 uptime_ms=26278
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.21 g | gyro 0.1 0.7 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 2.7 cm, avg 13.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=20
+
+--- batch #1965213712 --- node=1 uptime_ms=27286
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.2 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 16.2 cm, avg 22.2 cm (11 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=21
+
+--- batch #1965213713 --- node=1 uptime_ms=28294
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 -0.7 0.0 deg/s | peak 1.53 g
+Ultrasonic : min 16.2 cm, avg 26.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=22
+[E4] RETRY seq=1965213697 attempt=23
+
+--- batch #1965213714 --- node=1 uptime_ms=29302
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.5 -0.1 deg/s | peak 1.49 g
+Ultrasonic : min 9.6 cm, avg 22.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=24
+
+--- batch #1965213715 --- node=1 uptime_ms=30310
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.2 -0.3 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 4.6 cm, avg 24.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=25
+
+--- batch #1965213716 --- node=1 uptime_ms=31318
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 18.1 cm, avg 19.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=26
+[E4] RETRY seq=1965213697 attempt=27
+
+--- batch #1965213717 --- node=1 uptime_ms=32326
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 18.1 cm, avg 18.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=28
+
+--- batch #1965213718 --- node=1 uptime_ms=33334
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 18.1 cm, avg 19.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=29
+
+--- batch #1965213719 --- node=1 uptime_ms=34342
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 18.1 cm, avg 19.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=30
+[E4] RETRY seq=1965213697 attempt=31
+
+--- batch #1965213720 --- node=1 uptime_ms=35350
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro 0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 18.1 cm, avg 18.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=32
+
+--- batch #1965213721 --- node=1 uptime_ms=36358
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.28 -0.21 g | gyro -1.9 -0.1 0.4 deg/s | peak 1.94 g
+Ultrasonic : min 19.4 cm, avg 19.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=33
+
+--- batch #1965213722 --- node=1 uptime_ms=37366
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.21 g | gyro -4.9 0.0 0.8 deg/s | peak 1.56 g
+Ultrasonic : min 19.4 cm, avg 35.0 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=34
+[E4] RETRY seq=1965213697 attempt=35
+
+--- batch #1965213723 --- node=1 uptime_ms=38373
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.22 g | gyro 2.8 -0.2 -0.3 deg/s | peak 1.51 g
+Ultrasonic : min 17.5 cm, avg 28.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=36
+
+--- batch #1965213724 --- node=1 uptime_ms=39381
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.26 -0.23 g | gyro 1.9 0.2 -0.3 deg/s | peak 1.63 g
+Ultrasonic : min 31.5 cm, avg 46.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=37
+
+--- batch #1965213725 --- node=1 uptime_ms=40389
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.2 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 33.9 cm, avg 35.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=38
+[E4] RETRY seq=1965213697 attempt=39
+
+--- batch #1965213726 --- node=1 uptime_ms=41397
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.2 0.1 0.1 deg/s | peak 1.50 g
+Ultrasonic : min 35.2 cm, avg 36.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=40
+
+--- batch #1965213727 --- node=1 uptime_ms=42405
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 33.9 cm, avg 34.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=41
+
+--- batch #1965213728 --- node=1 uptime_ms=43413
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.2 0.1 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 35.2 cm, avg 35.8 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=42
+[E4] RETRY seq=1965213697 attempt=43
+
+--- batch #1965213729 --- node=1 uptime_ms=44413
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 35.2 cm, avg 35.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=44
+
+--- batch #1965213730 --- node=1 uptime_ms=45413
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 35.2 cm, avg 50.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=45
+
+--- batch #1965213731 --- node=1 uptime_ms=46413
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 35.2 cm, avg 36.5 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=46
+[E4] RETRY seq=1965213697 attempt=47
+
+--- batch #1965213732 --- node=1 uptime_ms=47413
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.1 0.1 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 5.3 cm, avg 23.7 cm (5 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=48
+
+--- batch #1965213733 --- node=1 uptime_ms=48413
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro 0.2 0.2 0.0 deg/s | peak 1.50 g
+Ultrasonic : min 4.0 cm, avg 5.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=49
+
+--- batch #1965213734 --- node=1 uptime_ms=49423
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.28 -0.21 g | gyro -10.2 0.1 1.8 deg/s | peak 1.56 g
+Ultrasonic : min 4.7 cm, avg 20.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=50
+[E4] RETRY seq=1965213697 attempt=51
+
+--- batch #1965213735 --- node=1 uptime_ms=50423
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.28 -0.25 g | gyro -8.6 -1.5 1.9 deg/s | peak 1.51 g
+Ultrasonic : min 4.0 cm, avg 17.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=52
+
+--- batch #1965213736 --- node=1 uptime_ms=51423
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.26 -0.25 g | gyro 4.5 0.4 -1.1 deg/s | peak 1.54 g
+Ultrasonic : min 8.9 cm, avg 10.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=53
+
+--- batch #1965213737 --- node=1 uptime_ms=52431
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.41 -0.21 g | gyro 0.6 -0.5 6.7 deg/s | peak 2.06 g
+Ultrasonic : min 5.3 cm, avg 8.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=54
+[E4] RETRY seq=1965213697 attempt=55
+
+--- batch #1965213738 --- node=1 uptime_ms=53431
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.36 -0.36 -0.38 g | gyro -7.4 -4.2 -1.4 deg/s | peak 1.66 g
+Ultrasonic : min 6.9 cm, avg 106.0 cm (6 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=56
+
+--- batch #1965213739 --- node=1 uptime_ms=54432
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.36 -0.05 g | gyro 8.3 26.1 -2.5 deg/s | peak 1.68 g
+Ultrasonic : min 5.0 cm, avg 57.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=57
+
+--- batch #1965213740 --- node=1 uptime_ms=55432
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.16 -0.12 g | gyro 5.1 -19.7 2.5 deg/s | peak 1.66 g
+Ultrasonic : min 4.0 cm, avg 6.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=58
+[E4] RETRY seq=1965213697 attempt=59
+
+--- batch #1965213741 --- node=1 uptime_ms=56432
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.31 -0.15 g | gyro 1.2 4.6 -1.3 deg/s | peak 1.62 g
+Ultrasonic : min 4.0 cm, avg 5.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=60
+
+--- batch #1965213742 --- node=1 uptime_ms=57440
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.28 -0.20 g | gyro -4.3 -10.2 5.5 deg/s | peak 1.64 g
+Ultrasonic : min 3.3 cm, avg 37.1 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=61
+
+--- batch #1965213743 --- node=1 uptime_ms=58447
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.30 -0.35 g | gyro -0.8 -0.8 -0.0 deg/s | peak 1.56 g
+Ultrasonic : min 267.6 cm, avg 268.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=62
+[E4] RETRY seq=1965213697 attempt=63
+
+--- batch #1965213744 --- node=1 uptime_ms=59458
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.34 -0.29 g | gyro 1.2 6.4 6.3 deg/s | peak 1.75 g
+Ultrasonic : min 23.3 cm, avg 237.7 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=64
+
+--- batch #1965213745 --- node=1 uptime_ms=60463
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.35 -0.19 g | gyro 10.0 1.2 -11.4 deg/s | peak 2.51 g
+Ultrasonic : min 11.4 cm, avg 14.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=65
+
+--- batch #1965213746 --- node=1 uptime_ms=61471
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro -11.9 -1.2 2.8 deg/s | peak 1.52 g
+Ultrasonic : min 4.6 cm, avg 11.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=66
+[E4] RETRY seq=1965213697 attempt=67
+
+--- batch #1965213747 --- node=1 uptime_ms=62479
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.27 g | gyro 0.3 0.5 0.2 deg/s | peak 1.59 g
+Ultrasonic : min 6.3 cm, avg 10.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=68
+
+--- batch #1965213748 --- node=1 uptime_ms=63480
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.53 g
+Ultrasonic : min 18.1 cm, avg 94.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=69
+
+--- batch #1965213749 --- node=1 uptime_ms=64488
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 54.1 cm, avg 172.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=70
+[E4] RETRY seq=1965213697 attempt=71
+
+--- batch #1965213750 --- node=1 uptime_ms=65496
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 56.8 cm, avg 195.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=72
+
+--- batch #1965213751 --- node=1 uptime_ms=66504
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 57.1 cm, avg 61.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=73
+
+--- batch #1965213752 --- node=1 uptime_ms=67512
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.1 0.0 deg/s | peak 1.47 g
+Ultrasonic : min 57.0 cm, avg 127.0 cm (6 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=74
+[E4] RETRY seq=1965213697 attempt=75
+
+--- batch #1965213753 --- node=1 uptime_ms=68519
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 0.2 0.0 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 58.1 cm, avg 235.6 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=76
+
+--- batch #1965213754 --- node=1 uptime_ms=69527
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.25 -0.26 g | gyro 2.3 4.2 2.2 deg/s | peak 1.52 g
+Ultrasonic : min 57.8 cm, avg 162.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=77
+
+--- batch #1965213755 --- node=1 uptime_ms=70535
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.31 -0.28 g | gyro -0.0 -8.6 -1.8 deg/s | peak 2.15 g
+[E4] RETRY seq=1965213697 attempt=78
+Ultrasonic : min 16.8 cm, avg 39.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=79
+
+--- batch #1965213756 --- node=1 uptime_ms=71545
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.31 -0.31 g | gyro 0.6 4.8 0.7 deg/s | peak 2.23 g
+Ultrasonic : min 16.2 cm, avg 16.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=80
+
+--- batch #1965213757 --- node=1 uptime_ms=72553
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.30 -0.29 g | gyro 0.4 -7.9 -0.5 deg/s | peak 1.78 g
+Ultrasonic : min 15.9 cm, avg 34.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=81
+[E4] RETRY seq=1965213697 attempt=82
+
+--- batch #1965213758 --- node=1 uptime_ms=73561
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.28 -0.31 g | gyro -0.3 7.7 -1.7 deg/s | peak 1.70 g
+Ultrasonic : min 16.2 cm, avg 54.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=83
+
+--- batch #1965213759 --- node=1 uptime_ms=74569
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.28 -0.27 g | gyro 0.1 -2.9 0.3 deg/s | peak 1.78 g
+Ultrasonic : min 16.2 cm, avg 16.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=84
+
+--- batch #1965213760 --- node=1 uptime_ms=75574
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.7 6.4 -0.4 deg/s | peak 1.78 g
+Ultrasonic : min 14.5 cm, avg 21.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=85
+[E4] RETRY seq=1965213697 attempt=86
+
+--- batch #1965213761 --- node=1 uptime_ms=76576
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.37 -0.28 -0.27 g | gyro 0.4 -7.8 -1.0 deg/s | peak 1.72 g
+Ultrasonic : min 15.8 cm, avg 16.2 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=87
+
+--- batch #1965213762 --- node=1 uptime_ms=77583
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.28 -0.31 g | gyro 0.1 4.5 0.4 deg/s | peak 2.19 g
+Ultrasonic : min 15.9 cm, avg 16.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=88
+
+--- batch #1965213763 --- node=1 uptime_ms=78588
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.28 -0.24 g | gyro 0.3 -1.2 0.1 deg/s | peak 2.13 g
+Ultrasonic : min 16.2 cm, avg 16.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=89
+[E4] RETRY seq=1965213697 attempt=90
+
+--- batch #1965213764 --- node=1 uptime_ms=79589
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.28 -0.27 g | gyro -0.5 2.7 -1.6 deg/s | peak 1.93 g
+Ultrasonic : min 15.9 cm, avg 44.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=91
+
+--- batch #1965213765 --- node=1 uptime_ms=80599
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.24 g | gyro -0.7 -0.4 0.1 deg/s | peak 1.85 g
+Ultrasonic : min 16.2 cm, avg 16.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=92
+
+--- batch #1965213766 --- node=1 uptime_ms=81599
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.28 g | gyro -0.7 0.7 0.1 deg/s | peak 1.59 g
+Ultrasonic : min 16.2 cm, avg 16.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=93
+[E4] RETRY seq=1965213697 attempt=94
+
+--- batch #1965213767 --- node=1 uptime_ms=82599
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -2.2 0.0 0.6 deg/s | peak 1.59 g
+Ultrasonic : min 15.9 cm, avg 16.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=95
+
+--- batch #1965213768 --- node=1 uptime_ms=83606
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 3.7 0.1 -0.7 deg/s | peak 1.51 g
+Ultrasonic : min 15.9 cm, avg 16.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=96
+
+--- batch #1965213769 --- node=1 uptime_ms=84614
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.1 0.1 -0.0 deg/s | peak 1.51 g
+Ultrasonic : min 4.3 cm, avg 12.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=97
+[E4] RETRY seq=1965213697 attempt=98
+
+--- batch #1965213770 --- node=1 uptime_ms=85624
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.1 0.1 0.1 deg/s | peak 1.54 g
+Ultrasonic : min 3.0 cm, avg 5.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=99
+
+--- batch #1965213771 --- node=1 uptime_ms=86625
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 2.3 cm, avg 9.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=100
+
+--- batch #1965213772 --- node=1 uptime_ms=87625
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.0 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 2.3 cm, avg 2.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=101
+[E4] RETRY seq=1965213697 attempt=102
+
+--- batch #1965213773 --- node=1 uptime_ms=88633
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 2.3 cm, avg 3.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=103
+
+--- batch #1965213774 --- node=1 uptime_ms=89640
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 8.6 cm, avg 9.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=104
+
+--- batch #1965213775 --- node=1 uptime_ms=90648
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 -0.0 0.0 deg/s | peak 1.53 g
+Ultrasonic : min 9.3 cm, avg 9.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=105
+[E4] RETRY seq=1965213697 attempt=106
+
+--- batch #1965213776 --- node=1 uptime_ms=91656
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 7.9 cm, avg 12.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=107
+
+--- batch #1965213777 --- node=1 uptime_ms=92664
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 15.9 cm, avg 16.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=108
+
+--- batch #1965213778 --- node=1 uptime_ms=93672
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 0.1 deg/s | peak 1.50 g
+Ultrasonic : min 15.9 cm, avg 76.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=109
+[E4] RETRY seq=1965213697 attempt=110
+
+--- batch #1965213779 --- node=1 uptime_ms=94680
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.0 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 8.2 cm, avg 99.9 cm (6 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=111
+
+--- batch #1965213780 --- node=1 uptime_ms=95684
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.0 0.0 deg/s | peak 1.50 g
+Ultrasonic : min 9.3 cm, avg 14.9 cm (6 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=112
+
+--- batch #1965213781 --- node=1 uptime_ms=96689
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.2 -0.1 0.0 deg/s | peak 1.58 g
+Ultrasonic : min 4.0 cm, avg 8.5 cm (3 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=113
+[E4] RETRY seq=1965213697 attempt=114
+
+--- batch #1965213782 --- node=1 uptime_ms=97697
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.26 g | gyro 0.1 0.2 0.1 deg/s | peak 1.88 g
+Ultrasonic : min 4.3 cm, avg 10.4 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=115
+
+--- batch #1965213783 --- node=1 uptime_ms=98698
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.8 0.2 0.5 deg/s | peak 1.52 g
+Ultrasonic : min 5.6 cm, avg 8.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=116
+
+--- batch #1965213784 --- node=1 uptime_ms=99701
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.30 -0.27 g | gyro -0.9 -2.8 3.6 deg/s | peak 2.03 g
+Ultrasonic : min 8.6 cm, avg 10.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=117
+[E4] RETRY seq=1965213697 attempt=118
+
+--- batch #1965213785 --- node=1 uptime_ms=100701
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.31 -0.33 g | gyro -0.5 -3.0 -2.5 deg/s | peak 1.55 g
+Ultrasonic : min 5.3 cm, avg 7.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=119
+
+--- batch #1965213786 --- node=1 uptime_ms=101701
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.36 -0.27 -0.32 g | gyro -0.1 0.4 -1.9 deg/s | peak 2.11 g
+Ultrasonic : min 5.6 cm, avg 6.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=120
+
+--- batch #1965213787 --- node=1 uptime_ms=102701
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.41 -0.26 -0.31 g | gyro 0.2 1.5 0.0 deg/s | peak 2.04 g
+Ultrasonic : min 5.3 cm, avg 6.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=121
+[E4] RETRY seq=1965213697 attempt=122
+
+--- batch #1965213788 --- node=1 uptime_ms=103701
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.41 -0.27 -0.32 g | gyro 1.1 -0.8 1.2 deg/s | peak 2.12 g
+Ultrasonic : min 3.0 cm, avg 4.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=123
+
+--- batch #1965213789 --- node=1 uptime_ms=104701
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.41 -0.33 -0.29 g | gyro 0.9 4.4 2.3 deg/s | peak 1.56 g
+Ultrasonic : min 4.6 cm, avg 7.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=124
+
+--- batch #1965213790 --- node=1 uptime_ms=105701
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.41 -0.32 -0.18 g | gyro -0.4 5.4 0.6 deg/s | peak 1.73 g
+Ultrasonic : min 5.0 cm, avg 5.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=125
+[E4] RETRY seq=1965213697 attempt=126
+
+--- batch #1965213791 --- node=1 uptime_ms=106705
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.28 -0.23 g | gyro 5.2 -6.0 -3.7 deg/s | peak 1.70 g
+Ultrasonic : min 4.3 cm, avg 6.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=127
+
+--- batch #1965213792 --- node=1 uptime_ms=107706
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.7 -0.4 0.3 deg/s | peak 1.54 g
+Ultrasonic : min 5.0 cm, avg 7.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=128
+
+--- batch #1965213793 --- node=1 uptime_ms=108706
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 -0.7 0.1 deg/s | peak 1.65 g
+Ultrasonic : min 5.6 cm, avg 6.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=129
+[E4] RETRY seq=1965213697 attempt=130
+
+--- batch #1965213794 --- node=1 uptime_ms=109714
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro 0.1 -0.1 0.0 deg/s | peak 1.51 g
+Ultrasonic : min 5.6 cm, avg 6.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=131
+
+--- batch #1965213795 --- node=1 uptime_ms=110725
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.2 0.8 -0.1 deg/s | peak 1.49 g
+Ultrasonic : min 5.3 cm, avg 6.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=132
+
+--- batch #1965213796 --- node=1 uptime_ms=111725
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.2 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 6.6 cm, avg 7.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=133
+[E4] RETRY seq=1965213697 attempt=134
+
+--- batch #1965213797 --- node=1 uptime_ms=112725
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.2 0.0 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 5.3 cm, avg 6.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=135
+
+--- batch #1965213798 --- node=1 uptime_ms=113733
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.1 0.3 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 5.0 cm, avg 5.9 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=136
+
+--- batch #1965213799 --- node=1 uptime_ms=114741
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 -0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 5.6 cm, avg 6.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=137
+[E4] RETRY seq=1965213697 attempt=138
+
+--- batch #1965213800 --- node=1 uptime_ms=115749
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.2 0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 5.6 cm, avg 6.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=139
+IMU: read failed, will retry
+IMU: calibrating gyro, keep the board still...
+[E4] RETRY seq=1965213697 attempt=140
+IMU: not found (check SDA=GPIO17/TX2, SCL=GPIO16/RX2, power)
+
+--- batch #1965213801 --- node=1 uptime_ms=117317
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 5.3 cm, avg 5.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=141
+
+--- batch #1965213802 --- node=1 uptime_ms=118323
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 7.3 cm, avg 8.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=142
+[E4] RETRY seq=1965213697 attempt=143
+
+--- batch #1965213803 --- node=1 uptime_ms=119325
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 8.9 cm, avg 9.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=144
+
+--- batch #1965213804 --- node=1 uptime_ms=120327
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 7.6 cm, avg 9.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=145
+
+--- batch #1965213805 --- node=1 uptime_ms=121329
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 7.6 cm, avg 11.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=146
+IMU: calibrating gyro, keep the board still...
+[E4] RETRY seq=1965213697 attempt=147
+IMU: ready
+
+--- batch #1965213806 --- node=1 uptime_ms=122378
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 7.6 cm, avg 9.3 cm (4 echoes)
+Vibration  : 0 shakes
+IMU: read failed, will retry
+[E4] RETRY seq=1965213697 attempt=148
+
+--- batch #1965213807 --- node=1 uptime_ms=123388
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 6.3 cm, avg 6.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=149
+
+--- batch #1965213808 --- node=1 uptime_ms=124390
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 6.3 cm, avg 7.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=150
+[E4] RETRY seq=1965213697 attempt=151
+
+--- batch #1965213809 --- node=1 uptime_ms=125391
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 6.3 cm, avg 6.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=152
+
+--- batch #1965213810 --- node=1 uptime_ms=126392
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 6.6 cm, avg 7.4 cm (10 echoes)
+Vibration  : 0 shakes
+IMU: calibrating gyro, keep the board still...
+[E4] RETRY seq=1965213697 attempt=153
+IMU: ready
+
+--- batch #1965213811 --- node=1 uptime_ms=127401
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.26 -0.27 g | gyro -0.1 0.2 0.1 deg/s | peak 1.47 g
+Ultrasonic : min 7.3 cm, avg 7.6 cm (4 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=154
+[E4] RETRY seq=1965213697 attempt=155
+
+--- batch #1965213812 --- node=1 uptime_ms=128403
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.0 -0.5 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 6.6 cm, avg 6.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=156
+
+--- batch #1965213813 --- node=1 uptime_ms=129411
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.28 g | gyro 0.0 -0.2 0.1 deg/s | peak 1.53 g
+Ultrasonic : min 6.3 cm, avg 6.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=157
+
+--- batch #1965213814 --- node=1 uptime_ms=130419
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.27 g | gyro 0.1 -0.8 0.1 deg/s | peak 1.51 g
+Ultrasonic : min 6.3 cm, avg 6.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=158
+[E4] RETRY seq=1965213697 attempt=159
+
+--- batch #1965213815 --- node=1 uptime_ms=131422
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro 0.0 0.2 -0.1 deg/s | peak 1.55 g
+Ultrasonic : min 6.3 cm, avg 6.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=160
+
+--- batch #1965213816 --- node=1 uptime_ms=132433
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 1.5 -0.7 -0.2 deg/s | peak 1.56 g
+Ultrasonic : min 6.3 cm, avg 6.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=161
+
+--- batch #1965213817 --- node=1 uptime_ms=133433
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.4 -0.2 -0.2 deg/s | peak 1.52 g
+Ultrasonic : min 4.6 cm, avg 6.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=162
+[E4] RETRY seq=1965213697 attempt=163
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213818 --- node=1 uptime_ms=134433
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.25 g | gyro 0.2 3.2 -0.1 deg/s | peak 1.55 g
+Ultrasonic : min 5.9 cm, avg 9.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=164
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213819 --- node=1 uptime_ms=135435
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.27 -0.22 g | gyro -1.0 -2.0 0.4 deg/s | peak 1.67 g
+Ultrasonic : min 6.3 cm, avg 8.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=165
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213820 --- node=1 uptime_ms=136437
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.28 -0.27 g | gyro -0.5 -1.8 -0.5 deg/s | peak 2.25 g
+Ultrasonic : min 5.0 cm, avg 7.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=166
+[E4] RETRY seq=1965213697 attempt=167
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213821 --- node=1 uptime_ms=137437
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 -1.7 0.3 deg/s | peak 1.53 g
+Ultrasonic : min 5.3 cm, avg 5.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=168
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213822 --- node=1 uptime_ms=138437
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.27 g | gyro -0.1 3.3 -0.2 deg/s | peak 1.58 g
+Ultrasonic : min 5.0 cm, avg 6.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=169
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213823 --- node=1 uptime_ms=139447
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.22 g | gyro -1.1 0.4 0.2 deg/s | peak 1.60 g
+Ultrasonic : min 5.0 cm, avg 5.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=170
+[E4] RETRY seq=1965213697 attempt=171
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213824 --- node=1 uptime_ms=140457
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.27 -0.26 g | gyro -0.1 -2.1 -0.2 deg/s | peak 1.93 g
+Ultrasonic : min 4.3 cm, avg 5.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=172
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213825 --- node=1 uptime_ms=141467
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.25 g | gyro -0.2 -0.7 0.0 deg/s | peak 1.50 g
+Ultrasonic : min 4.3 cm, avg 4.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=173
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213826 --- node=1 uptime_ms=142471
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.0 -0.9 0.2 deg/s | peak 1.61 g
+Ultrasonic : min 4.3 cm, avg 4.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=174
+[E4] RETRY seq=1965213697 attempt=175
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213827 --- node=1 uptime_ms=143475
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.8 -0.2 -0.2 deg/s | peak 1.51 g
+Ultrasonic : min 4.3 cm, avg 4.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=176
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213828 --- node=1 uptime_ms=144476
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.0 -0.5 -0.0 deg/s | peak 1.51 g
+Ultrasonic : min 4.3 cm, avg 6.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=177
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213829 --- node=1 uptime_ms=145485
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.1 -0.4 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 4.3 cm, avg 4.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=178
+[E4] RETRY seq=1965213697 attempt=179
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213830 --- node=1 uptime_ms=146496
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.0 -0.1 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 4.3 cm, avg 5.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=180
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213831 --- node=1 uptime_ms=147506
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.3 -0.2 0.0 deg/s | peak 1.52 g
+Ultrasonic : min 4.3 cm, avg 6.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=181
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213832 --- node=1 uptime_ms=148514
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.0 -0.1 0.2 deg/s | peak 1.51 g
+Ultrasonic : min 5.3 cm, avg 8.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=182
+[E4] RETRY seq=1965213697 attempt=183
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213833 --- node=1 uptime_ms=149517
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 -0.3 -0.1 deg/s | peak 1.52 g
+Ultrasonic : min 27.4 cm, avg 107.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=184
+IMU: read failed, will retry
+IMU: not found (check SDA=GPIO17/TX2, SCL=GPIO16/RX2, power)
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213834 --- node=1 uptime_ms=150524
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 21.7 cm, avg 28.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=185
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213835 --- node=1 uptime_ms=151526
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 23.8 cm, avg 27.4 cm (13 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=186
+[E4] RETRY seq=1965213697 attempt=187
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213836 --- node=1 uptime_ms=152528
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 22.0 cm, avg 25.8 cm (15 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=188
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213837 --- node=1 uptime_ms=153530
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 24.7 cm, avg 28.6 cm (12 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=189
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213838 --- node=1 uptime_ms=154532
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 22.0 cm, avg 35.5 cm (5 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=190
+IMU: calibrating gyro, keep the board still...
+[E4] RETRY seq=1965213697 attempt=191
+IMU: ready
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213839 --- node=1 uptime_ms=155886
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : not available
+Ultrasonic : min 23.0 cm, avg 27.2 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=192
+[E4] RETRY seq=1965213697 attempt=193
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213840 --- node=1 uptime_ms=156894
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.28 g | gyro -0.3 -0.2 0.2 deg/s | peak 1.49 g
+Ultrasonic : min 24.4 cm, avg 27.8 cm (9 echoes)
+Vibration  : 1 shakes
+[E4] RETRY seq=1965213697 attempt=194
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213841 --- node=1 uptime_ms=157894
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.0 0.2 0.1 deg/s | peak 1.51 g
+Ultrasonic : min 4.7 cm, avg 28.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=195
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213842 --- node=1 uptime_ms=158894
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.1 0.3 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 5.0 cm, avg 18.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=196
+[E4] RETRY seq=1965213697 attempt=197
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213843 --- node=1 uptime_ms=159904
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.0 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 26.8 cm, avg 37.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=198
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213844 --- node=1 uptime_ms=160914
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.1 0.3 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 16.2 cm, avg 57.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=199
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213845 --- node=1 uptime_ms=161924
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.2 0.7 -0.2 deg/s | peak 1.55 g
+Ultrasonic : min 16.5 cm, avg 43.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=200
+[E4] RETRY seq=1965213697 attempt=201
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213846 --- node=1 uptime_ms=162926
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.1 -1.5 0.3 deg/s | peak 1.66 g
+Ultrasonic : min 16.8 cm, avg 38.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=202
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213847 --- node=1 uptime_ms=163926
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.29 g | gyro -0.1 1.5 -0.1 deg/s | peak 1.50 g
+Ultrasonic : min 42.6 cm, avg 46.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=203
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213848 --- node=1 uptime_ms=164936
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.27 g | gyro -0.0 0.8 -0.1 deg/s | peak 1.56 g
+Ultrasonic : min 37.4 cm, avg 44.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=204
+[E4] RETRY seq=1965213697 attempt=205
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213849 --- node=1 uptime_ms=165945
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.1 -0.1 0.0 deg/s | peak 1.52 g
+Ultrasonic : min 36.2 cm, avg 38.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=206
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213850 --- node=1 uptime_ms=166953
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro 0.4 0.3 -0.1 deg/s | peak 1.50 g
+Ultrasonic : min 6.9 cm, avg 19.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=207
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213851 --- node=1 uptime_ms=167961
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.1 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 6.9 cm, avg 40.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=208
+[E4] RETRY seq=1965213697 attempt=209
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213852 --- node=1 uptime_ms=168965
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.1 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 6.6 cm, avg 29.8 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=210
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213853 --- node=1 uptime_ms=169965
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.1 0.0 deg/s | peak 1.50 g
+Ultrasonic : min 26.8 cm, avg 34.0 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=211
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213854 --- node=1 uptime_ms=170974
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.4 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 4.0 cm, avg 27.1 cm (12 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=212
+[E4] RETRY seq=1965213697 attempt=213
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213855 --- node=1 uptime_ms=171976
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 3.7 cm, avg 4.5 cm (11 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=214
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213856 --- node=1 uptime_ms=172978
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.1 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 4.0 cm, avg 4.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=215
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213857 --- node=1 uptime_ms=173980
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.3 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 4.0 cm, avg 4.3 cm (11 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=216
+[E4] RETRY seq=1965213697 attempt=217
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213858 --- node=1 uptime_ms=174982
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 3.7 cm, avg 4.2 cm (11 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=218
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213859 --- node=1 uptime_ms=175984
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 4.0 cm, avg 4.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=219
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213860 --- node=1 uptime_ms=176986
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.28 g | gyro 0.0 -1.5 0.2 deg/s | peak 1.52 g
+Ultrasonic : min 4.0 cm, avg 4.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=220
+[E4] RETRY seq=1965213697 attempt=221
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213861 --- node=1 uptime_ms=177989
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.41 -0.27 -0.30 g | gyro -0.0 0.3 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 4.3 cm, avg 4.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=222
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213862 --- node=1 uptime_ms=178990
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.29 g | gyro -0.0 0.7 -0.0 deg/s | peak 1.54 g
+Ultrasonic : min 3.7 cm, avg 4.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=223
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213863 --- node=1 uptime_ms=179995
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.28 -0.29 g | gyro 8.6 1.5 -2.1 deg/s | peak 1.52 g
+Ultrasonic : min 4.0 cm, avg 5.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=224
+[E4] RETRY seq=1965213697 attempt=225
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213864 --- node=1 uptime_ms=181005
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.26 -0.26 g | gyro 10.7 -0.2 -2.3 deg/s | peak 1.53 g
+Ultrasonic : min 2.3 cm, avg 2.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=226
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213865 --- node=1 uptime_ms=182007
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 2.7 cm, avg 2.7 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=227
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213866 --- node=1 uptime_ms=183009
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 -0.3 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 2.0 cm, avg 2.3 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=228
+[E4] RETRY seq=1965213697 attempt=229
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213867 --- node=1 uptime_ms=184011
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.5 0.8 0.0 deg/s | peak 1.51 g
+Ultrasonic : min 2.3 cm, avg 2.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=230
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213868 --- node=1 uptime_ms=185013
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.3 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 2.3 cm, avg 2.4 cm (4 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=231
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213869 --- node=1 uptime_ms=186015
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.3 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 2.0 cm, avg 2.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=232
+[E4] RETRY seq=1965213697 attempt=233
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213870 --- node=1 uptime_ms=187025
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.1 -0.0 deg/s | peak 1.57 g
+Ultrasonic : min 2.0 cm, avg 2.6 cm (11 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=234
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213871 --- node=1 uptime_ms=188025
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 -0.0 0.1 deg/s | peak 1.49 g
+Ultrasonic : min 2.0 cm, avg 2.8 cm (7 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=235
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213872 --- node=1 uptime_ms=189035
+GPS        : searching (used 0 / in view 0) - needs open sky
+[E4] RETRY seq=1965213697 attempt=236
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.1 0.2 0.1 deg/s | peak 1.50 g
+Ultrasonic : min 2.3 cm, avg 3.6 cm (17 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=237
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213873 --- node=1 uptime_ms=190035
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.5 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 2.0 cm, avg 3.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=238
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213874 --- node=1 uptime_ms=191041
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 -0.2 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 2.4 cm, avg 6.3 cm (5 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=239
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213875 --- node=1 uptime_ms=192041
+GPS        : searching (used 0 / in view 0) - needs open sky
+[E4] RETRY seq=1965213697 attempt=240
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.6 -0.1 deg/s | peak 1.52 g
+Ultrasonic : min 270.6 cm, avg 270.6 cm (1 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=241
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213876 --- node=1 uptime_ms=193046
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.5 -0.1 deg/s | peak 1.51 g
+Ultrasonic : no echo
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=242
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213877 --- node=1 uptime_ms=194056
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.0 -0.3 0.2 deg/s | peak 1.54 g
+Ultrasonic : min 120.8 cm, avg 161.2 cm (2 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=243
+[E4] RETRY seq=1965213697 attempt=244
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213878 --- node=1 uptime_ms=195058
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -1.6 -0.7 0.5 deg/s | peak 1.54 g
+Ultrasonic : no echo
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=245
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213879 --- node=1 uptime_ms=196060
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.27 -0.27 g | gyro -0.0 0.8 0.0 deg/s | peak 1.52 g
+Ultrasonic : min 17.5 cm, avg 18.5 cm (2 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=246
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213880 --- node=1 uptime_ms=197062
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 -0.0 deg/s | peak 1.49 g
+Ultrasonic : min 16.2 cm, avg 17.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=247
+[E4] RETRY seq=1965213697 attempt=248
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213881 --- node=1 uptime_ms=198064
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=249
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213882 --- node=1 uptime_ms=199066
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=250
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213883 --- node=1 uptime_ms=200068
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.0 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=251
+[E4] RETRY seq=1965213697 attempt=252
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213884 --- node=1 uptime_ms=201070
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=253
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213885 --- node=1 uptime_ms=202072
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=254
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213886 --- node=1 uptime_ms=203074
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=255
+[E4] RETRY seq=1965213697 attempt=256
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213887 --- node=1 uptime_ms=204076
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 0.1 deg/s | peak 1.61 g
+Ultrasonic : min 16.2 cm, avg 17.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=257
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213888 --- node=1 uptime_ms=205078
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.28 -0.28 g | gyro 1.0 0.4 -0.2 deg/s | peak 1.58 g
+Ultrasonic : min 2.0 cm, avg 11.4 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=258
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213889 --- node=1 uptime_ms=206080
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.43 -0.29 -0.25 g | gyro -8.5 0.9 3.1 deg/s | peak 1.78 g
+Ultrasonic : min 2.3 cm, avg 8.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=259
+[E4] RETRY seq=1965213697 attempt=260
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213890 --- node=1 uptime_ms=207087
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.38 -0.31 -0.38 g | gyro 0.6 -7.6 7.4 deg/s | peak 2.15 g
+Ultrasonic : min 4.3 cm, avg 26.0 cm (6 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=261
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213891 --- node=1 uptime_ms=208094
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.39 -0.33 g | gyro -1.4 11.4 -0.5 deg/s | peak 1.98 g
+Ultrasonic : min 6.3 cm, avg 26.4 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=262
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213892 --- node=1 uptime_ms=209095
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.32 -0.27 g | gyro -2.6 -4.6 -5.5 deg/s | peak 1.73 g
+Ultrasonic : min 17.8 cm, avg 25.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=263
+[E4] RETRY seq=1965213697 attempt=264
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213893 --- node=1 uptime_ms=210101
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.26 -0.23 g | gyro 0.2 8.2 -0.9 deg/s | peak 1.58 g
+Ultrasonic : min 18.1 cm, avg 18.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=265
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213894 --- node=1 uptime_ms=211108
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.25 g | gyro 9.3 -3.6 2.9 deg/s | peak 3.23 g
+Ultrasonic : min 17.8 cm, avg 18.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=266
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213895 --- node=1 uptime_ms=212110
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.40 -0.29 -0.25 g | gyro -2.0 4.1 -1.0 deg/s | peak 2.09 g
+Ultrasonic : min 16.2 cm, avg 18.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=267
+[E4] RETRY seq=1965213697 attempt=268
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213896 --- node=1 uptime_ms=213113
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.30 -0.26 g | gyro -4.8 -6.6 6.0 deg/s | peak 2.10 g
+Ultrasonic : min 17.2 cm, avg 18.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=269
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213897 --- node=1 uptime_ms=214122
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.37 -0.24 g | gyro 1.9 8.0 0.2 deg/s | peak 2.14 g
+Ultrasonic : min 17.2 cm, avg 17.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=270
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213898 --- node=1 uptime_ms=215134
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.43 -0.34 -0.22 g | gyro -0.7 -1.0 -0.7 deg/s | peak 2.20 g
+Ultrasonic : min 17.8 cm, avg 18.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=271
+[E4] RETRY seq=1965213697 attempt=272
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213899 --- node=1 uptime_ms=216134
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.41 -0.36 -0.20 g | gyro 4.7 -15.9 4.3 deg/s | peak 2.15 g
+Ultrasonic : min 17.5 cm, avg 20.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=273
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213900 --- node=1 uptime_ms=217135
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.33 -0.22 g | gyro -0.4 10.8 -5.4 deg/s | peak 2.17 g
+Ultrasonic : min 9.6 cm, avg 16.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=274
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213901 --- node=1 uptime_ms=218139
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.36 -0.27 -0.19 g | gyro 6.5 -5.9 -2.3 deg/s | peak 1.61 g
+Ultrasonic : min 7.6 cm, avg 19.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=275
+[E4] RETRY seq=1965213697 attempt=276
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213902 --- node=1 uptime_ms=219150
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 -1.3 0.2 deg/s | peak 1.70 g
+Ultrasonic : min 6.0 cm, avg 8.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=277
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213903 --- node=1 uptime_ms=220150
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.28 g | gyro -0.1 1.8 -0.2 deg/s | peak 1.54 g
+Ultrasonic : min 5.6 cm, avg 6.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=278
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213904 --- node=1 uptime_ms=221158
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro 0.4 0.4 -0.0 deg/s | peak 1.87 g
+Ultrasonic : min 5.9 cm, avg 6.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=279
+[E4] RETRY seq=1965213697 attempt=280
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213905 --- node=1 uptime_ms=222159
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.8 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 4.3 cm, avg 5.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=281
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213906 --- node=1 uptime_ms=223167
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 -2.2 0.3 deg/s | peak 1.54 g
+Ultrasonic : min 4.6 cm, avg 6.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=282
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213907 --- node=1 uptime_ms=224168
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 3.0 -0.3 deg/s | peak 1.53 g
+Ultrasonic : min 5.0 cm, avg 6.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=283
+[E4] RETRY seq=1965213697 attempt=284
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213908 --- node=1 uptime_ms=225172
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 -0.8 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 5.3 cm, avg 9.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=285
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213909 --- node=1 uptime_ms=226183
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.2 0.0 deg/s | peak 1.55 g
+Ultrasonic : min 9.3 cm, avg 33.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=286
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213910 --- node=1 uptime_ms=227188
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.5 -0.0 deg/s | peak 1.61 g
+Ultrasonic : min 36.2 cm, avg 36.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=287
+[E4] RETRY seq=1965213697 attempt=288
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213911 --- node=1 uptime_ms=228194
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.6 -0.1 deg/s | peak 1.50 g
+Ultrasonic : min 16.2 cm, avg 32.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=289
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213912 --- node=1 uptime_ms=229196
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.0 -0.2 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 11.4 cm, avg 28.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=290
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213913 --- node=1 uptime_ms=230198
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.0 0.3 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 12.1 cm, avg 16.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=291
+[E4] RETRY seq=1965213697 attempt=292
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213914 --- node=1 uptime_ms=231200
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.2 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 15.2 cm, avg 15.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=293
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213915 --- node=1 uptime_ms=232202
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.3 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 15.2 cm, avg 15.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=294
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213916 --- node=1 uptime_ms=233204
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.0 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 15.2 cm, avg 15.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=295
+[E4] RETRY seq=1965213697 attempt=296
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213917 --- node=1 uptime_ms=234206
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.2 -0.0 deg/s | peak 1.57 g
+Ultrasonic : min 15.2 cm, avg 15.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=297
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213918 --- node=1 uptime_ms=235208
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.0 0.2 -0.0 deg/s | peak 1.47 g
+Ultrasonic : min 15.5 cm, avg 15.6 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=298
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213919 --- node=1 uptime_ms=236210
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 15.5 cm, avg 15.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=299
+[E4] RETRY seq=1965213697 attempt=300
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213920 --- node=1 uptime_ms=237212
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.27 g | gyro -0.1 0.3 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 15.5 cm, avg 15.8 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=301
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213921 --- node=1 uptime_ms=238214
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.42 -0.27 -0.26 g | gyro -0.1 4.5 0.1 deg/s | peak 1.55 g
+Ultrasonic : min 15.9 cm, avg 16.2 cm (9 echoes)
+Vibration  : 2 shakes
+[E4] RETRY seq=1965213697 attempt=302
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213922 --- node=1 uptime_ms=239216
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.27 -0.17 g | gyro -0.3 -0.1 -0.0 deg/s | peak 1.58 g
+Ultrasonic : min 15.2 cm, avg 15.9 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=303
+[E4] RETRY seq=1965213697 attempt=304
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213923 --- node=1 uptime_ms=240218
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.3 0.5 -0.1 deg/s | peak 1.54 g
+Ultrasonic : min 15.2 cm, avg 15.6 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=305
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213924 --- node=1 uptime_ms=241220
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.45 -0.27 -0.13 g | gyro -0.1 -0.5 0.1 deg/s | peak 1.83 g
+Ultrasonic : min 15.9 cm, avg 16.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=306
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213925 --- node=1 uptime_ms=242222
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.1 1.0 -0.1 deg/s | peak 1.50 g
+Ultrasonic : min 14.8 cm, avg 16.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=307
+[E4] RETRY seq=1965213697 attempt=308
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213926 --- node=1 uptime_ms=243224
+GPS        : no data (check wiring RX=27 TX=26, power)
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 5.9 cm, avg 12.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=309
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213927 --- node=1 uptime_ms=244226
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.1 0.2 0.0 deg/s | peak 1.59 g
+Ultrasonic : min 2.0 cm, avg 4.1 cm (8 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=310
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213928 --- node=1 uptime_ms=245233
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 2.7 cm, avg 2.7 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=311
+[E4] RETRY seq=1965213697 attempt=312
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213929 --- node=1 uptime_ms=246236
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.3 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 2.7 cm, avg 3.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=313
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213930 --- node=1 uptime_ms=247241
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.47 g
+Ultrasonic : min 8.6 cm, avg 9.7 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=314
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213931 --- node=1 uptime_ms=248241
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.1 0.3 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 10.0 cm, avg 10.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=315
+[E4] RETRY seq=1965213697 attempt=316
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213932 --- node=1 uptime_ms=249251
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -4.5 0.3 0.3 deg/s | peak 1.49 g
+Ultrasonic : min 11.0 cm, avg 30.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=317
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213933 --- node=1 uptime_ms=250260
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.3 -0.0 deg/s | peak 1.50 g
+Ultrasonic : min 18.5 cm, avg 24.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=318
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213934 --- node=1 uptime_ms=251270
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.4 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 24.1 cm, avg 24.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=319
+[E4] RETRY seq=1965213697 attempt=320
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213935 --- node=1 uptime_ms=252280
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.1 0.1 deg/s | peak 1.50 g
+Ultrasonic : min 24.1 cm, avg 24.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=321
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213936 --- node=1 uptime_ms=253290
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.3 -0.0 deg/s | peak 1.48 g
+Ultrasonic : min 25.0 cm, avg 25.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=322
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213937 --- node=1 uptime_ms=254300
+GPS        : searching (used 0 / in view 0) - needs open sky
+[E4] RETRY seq=1965213697 attempt=323
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.47 g
+Ultrasonic : min 24.1 cm, avg 24.9 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=324
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213938 --- node=1 uptime_ms=255310
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.0 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 24.1 cm, avg 24.8 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=325
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213939 --- node=1 uptime_ms=256320
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.1 deg/s | peak 1.53 g
+Ultrasonic : min 23.8 cm, avg 30.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=326
+[E4] RETRY seq=1965213697 attempt=327
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213940 --- node=1 uptime_ms=257330
+GPS        : searching (used 0 / in view 0) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.56 g
+Ultrasonic : min 37.2 cm, avg 37.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=328
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213941 --- node=1 uptime_ms=258340
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.1 deg/s | peak 1.52 g
+Ultrasonic : min 37.2 cm, avg 37.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=329
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213942 --- node=1 uptime_ms=259351
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.52 g
+Ultrasonic : min 37.2 cm, avg 37.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=330
+[E4] RETRY seq=1965213697 attempt=331
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213943 --- node=1 uptime_ms=260361
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.50 g
+Ultrasonic : min 37.2 cm, avg 37.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=332
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213944 --- node=1 uptime_ms=261372
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 37.2 cm, avg 37.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=333
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213945 --- node=1 uptime_ms=262382
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro 2.8 0.3 -0.2 deg/s | peak 1.55 g
+Ultrasonic : min 37.2 cm, avg 37.5 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=334
+[E4] RETRY seq=1965213697 attempt=335
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213946 --- node=1 uptime_ms=263393
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro 15.6 0.2 -1.0 deg/s | peak 1.49 g
+Ultrasonic : min 35.5 cm, avg 35.9 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=336
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213947 --- node=1 uptime_ms=264403
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro 2.6 0.2 -0.2 deg/s | peak 1.48 g
+Ultrasonic : min 36.3 cm, avg 36.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=337
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213948 --- node=1 uptime_ms=265414
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro 1.7 0.2 -0.1 deg/s | peak 1.54 g
+Ultrasonic : min 16.2 cm, avg 25.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=338
+[E4] RETRY seq=1965213697 attempt=339
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213949 --- node=1 uptime_ms=266414
+GPS        : searching (used 0 / in view 2) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.3 0.1 deg/s | peak 1.54 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=340
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213950 --- node=1 uptime_ms=267414
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=341
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213951 --- node=1 uptime_ms=268425
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=342
+[E4] RETRY seq=1965213697 attempt=343
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213952 --- node=1 uptime_ms=269436
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.1 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=344
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213953 --- node=1 uptime_ms=270447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 13.1 cm, avg 18.0 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=345
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213954 --- node=1 uptime_ms=271447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.2 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=346
+[E4] RETRY seq=1965213697 attempt=347
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213955 --- node=1 uptime_ms=272447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.48 g
+Ultrasonic : min 16.2 cm, avg 16.3 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=348
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213956 --- node=1 uptime_ms=273447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.47 g
+Ultrasonic : min 16.2 cm, avg 16.5 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=349
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213957 --- node=1 uptime_ms=274447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.26 -0.11 g | gyro -0.1 0.2 0.0 deg/s | peak 1.49 g
+Ultrasonic : min 16.2 cm, avg 21.1 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=350
+[E4] RETRY seq=1965213697 attempt=351
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213958 --- node=1 uptime_ms=275447
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -1.0 0.0 0.1 deg/s | peak 1.54 g
+Ultrasonic : min 13.1 cm, avg 29.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=352
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213959 --- node=1 uptime_ms=276449
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.11 g | gyro -1.1 0.2 0.1 deg/s | peak 1.51 g
+Ultrasonic : min 16.5 cm, avg 32.1 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=353
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213960 --- node=1 uptime_ms=277451
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.0 0.4 -0.0 deg/s | peak 1.52 g
+Ultrasonic : min 15.9 cm, avg 32.3 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=354
+[E4] RETRY seq=1965213697 attempt=355
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213961 --- node=1 uptime_ms=278458
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro -0.5 -0.3 0.2 deg/s | peak 1.50 g
+Ultrasonic : min 10.7 cm, avg 20.4 cm (9 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=356
+[E4] BUFFER_FULL: sample dropped
+
+--- batch #1965213962 --- node=1 uptime_ms=279460
+GPS        : searching (used 0 / in view 1) - needs open sky
+IMU        : accel 1.44 -0.27 -0.12 g | gyro 0.0 -0.2 0.1 deg/s | peak 1.63 g
+Ultrasonic : min 17.2 cm, avg 21.0 cm (10 echoes)
+Vibration  : 0 shakes
+[E4] RETRY seq=1965213697 attempt=357
